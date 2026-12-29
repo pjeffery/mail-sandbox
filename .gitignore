@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.env
+.env.test
+var/
+coverage/
+*.log
+
+# Ignore secrets at any depth, including hidden Compose credentials.
+**/.env
+**/.env.*
+**/*.env
+**/.*.env
+# Retain committed configuration examples.
+!**/.env.example
+!**/*.env.example
+!**/.*.env.example
+
+# Ignore copied secrets without hiding source files like app.env.ts.
+**/*.env.bak
+**/*.env.backup
+**/*.env.old
+**/*.env.[0-9]*
+**/.*.env.*
+!**/*.env.example
+!**/.*.env.example

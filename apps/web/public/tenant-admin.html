@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Sandbox Tenant Admin</title>
+    <script src="/app-context.js"></script>
+    <script src="/theme-bootstrap.js"></script>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/platform.css" />
+    <link rel="stylesheet" href="/tenant-admin.css" />
+    <link rel="stylesheet" href="/focus-glow.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand" href="/" aria-label="Mail Sandbox mailbox">
+            <span class="brand-mark" aria-hidden="true">✉</span>
+            <span>Mail Sandbox</span>
+          </a>
+          <span class="admin-context">Tenant Admin</span>
+        </div>
+        <div class="header-actions">
+          <a class="button header-link" href="/">Mailbox</a>
+          <span id="viewer" class="account-identity">Loading Tenant Admin session…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-shell tenant-admin-shell">
+      <div id="error" class="error" hidden></div>
+      <section id="dashboard" hidden>
+        <section class="surface tenant-admin-intro">
+          <div>
+            <span class="eyebrow">TENANT-SCOPED ADMINISTRATION</span>
+            <h1>Tenant mail management</h1>
+            <p class="muted">
+              Manage only the Mail Sandbox Tenants explicitly assigned to this account.
+              Platform configuration, Applications and other Tenants remain inaccessible.
+            </p>
+          </div>
+          <label class="tenant-selector">
+            <span>Tenant</span>
+            <select id="tenant-select" aria-label="Select Tenant"></select>
+          </label>
+        </section>
+
+        <section id="tenant-summary" class="tenant-admin-grid"></section>
+
+        <section class="surface">
+          <div class="section-heading">
+            <div>
+              <h2>Mailboxes</h2>
+              <p class="muted">Create and manage identities owned by this Tenant.</p>
+            </div>
+            <button id="open-mailbox-create" type="button">New mailbox</button>
+          </div>
+          <form id="mailbox-create-form" class="tenant-admin-form" hidden>
+            <label>
+              <span>Mailbox address</span>
+              <input id="mailbox-email" type="email" required maxlength="254" />
+            </label>
+            <div class="tenant-admin-actions">
+              <button type="submit">Create mailbox</button>
+              <button id="mailbox-create-cancel" class="secondary-action" type="button">Cancel</button>
+            </div>
+          </form>
+          <div id="credential-result" class="tenant-admin-credential" hidden></div>
+          <div id="mailbox-list" class="tenant-admin-list"></div>
+        </section>
+
+        <section class="surface">
+          <div class="section-heading">
+            <div>
+              <h2>Email policies</h2>
+              <p class="muted">Policies here are limited to addresses in the selected Tenant.</p>
+            </div>
+          </div>
+          <div id="policy-list" class="tenant-admin-list"></div>
+          <details class="tenant-admin-details">
+            <summary>Add or update policy</summary>
+            <form id="policy-form" class="tenant-admin-form">
+              <label><span>Address</span><input id="policy-address" type="email" required /></label>
+              <label><span>Submitting mailbox</span><select id="policy-mailbox" required></select></label>
+              <label><span>Reply behaviour</span>
+                <select id="policy-reply-mode">
+                  <option value="monitored">Monitored</option>
+                  <option value="redirected">Redirected</option>
+                  <option value="not_accepted">Replies not accepted</option>
+                </select>
+              </label>
+              <label><span>Reply destination</span><input id="policy-reply-destination" type="email" /></label>
+              <label><span>Owner</span><input id="policy-owner" required maxlength="120" /></label>
+              <label><span>Alternative contact</span><input id="policy-alternative" maxlength="500" /></label>
+              <input id="policy-revision" type="hidden" value="0" />
+              <div class="tenant-admin-actions">
+                <button type="submit">Save policy</button>
+                <button id="policy-clear" class="secondary-action" type="button">Clear</button>
+              </div>
+            </form>
+          </details>
+        </section>
+
+        <section class="surface"><h2>Deletion consent requests</h2><p class="muted">Only a verified organisation owner can consent. Nothing here authorises deletion.</p><div id="deletion-consent-list" class="tenant-admin-list"></div></section>
+        <section class="surface">
+          <div class="section-heading">
+            <div>
+              <h2>Recent Tenant activity</h2>
+              <p class="muted">Bounded audit history for this Tenant only.</p>
+            </div>
+          </div>
+          <div id="activity-list" class="tenant-admin-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/session-guard.js"></script>
+    <script src="/tenant-admin.js"></script>
+  </body>
+</html>

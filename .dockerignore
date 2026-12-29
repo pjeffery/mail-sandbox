@@ -1,0 +1,20 @@
+.git
+.github
+node_modules
+**/node_modules
+dist
+**/dist
+var
+.env
+.env.*
+coverage
+*.log
+.tmp
+
+# Deployment files and secrets must never enter application build layers.
+# Compose mounts the bootstrap SQL from the host, not from this image.
+deploy/
+**/.env
+**/.env.*
+**/*.env
+**/.*.env

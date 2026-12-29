@@ -1,0 +1,114 @@
+/* One accessible right-side drawer presentation for mailbox avatar actions. */
+body.account-drawer-open {
+  overflow: hidden;
+}
+:root[data-theme] .account-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  background: rgb(20 14 32 / 42%);
+  backdrop-filter: blur(3px);
+}
+:root[data-theme] .account-drawer-panel {
+  flex: 0 0 auto;
+  width: min(620px, 100vw);
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 24px 28px 40px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: -18px 0 54px rgb(20 14 32 / 18%);
+}
+:root[data-theme] .api-access-dialog.account-drawer-panel {
+  width: min(740px, 100vw);
+}
+:root[data-theme] .provider-simulator-dialog.account-drawer-panel {
+  width: min(780px, 100vw);
+}
+:root[data-theme] .account-drawer-header {
+  position: sticky;
+  top: -24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* Keep drawer headers independent of Studio's global narrow header and
+     Control's global sidebar header geometry. */
+  width: auto;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  grid-column: auto;
+  grid-row: auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  align-self: auto;
+  min-height: 76px;
+  margin: -24px -28px 20px;
+  padding: 16px 28px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  background: var(--surface);
+}
+:root[data-theme] .account-drawer-header h1 {
+  margin: 4px 0 0;
+  font-size: 25px;
+}
+:root[data-theme] .account-drawer-close {
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--soft);
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+:root[data-theme] .account-drawer-close:hover:not(:disabled) {
+  background: var(--hover);
+}
+:root[data-theme] .account-drawer-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 620px) {
+  :root[data-theme] .account-drawer-panel,
+  :root[data-theme] .api-access-dialog.account-drawer-panel,
+  :root[data-theme] .provider-simulator-dialog.account-drawer-panel {
+    width: 100vw;
+    padding: 20px 18px 32px;
+    border-left: 0;
+    border-radius: 0;
+  }
+  :root[data-theme] .account-drawer-header {
+    top: -20px;
+    margin: -20px -18px 18px;
+    padding: 14px 18px;
+  }
+}

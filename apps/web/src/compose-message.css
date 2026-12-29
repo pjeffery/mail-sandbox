@@ -1,0 +1,232 @@
+.compose-action {
+  white-space: nowrap;
+}
+
+.compose-feedback {
+  align-self: center;
+  font-size: 0.875rem;
+  color: var(--muted, #667085);
+  white-space: nowrap;
+}
+
+.compose-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(0 0 0 / 42%);
+}
+
+.compose-dialog {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 3rem);
+  overflow: auto;
+  margin: 0;
+}
+
+.compose-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.compose-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.compose-form input,
+.compose-form select,
+.compose-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.compose-recipient-field {
+  gap: 0.5rem !important;
+}
+
+.compose-recipient-select {
+  position: relative;
+  display: block;
+}
+
+.compose-recipient-control {
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 44px 10px 42px;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.compose-recipient-control:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.compose-recipient-control:focus-visible {
+  outline: none;
+}
+
+.compose-recipient-select:focus-within .compose-recipient-control {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.compose-recipient-control:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.compose-recipient-icon,
+.compose-recipient-chevron {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.compose-recipient-icon {
+  left: 13px;
+}
+
+.compose-recipient-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.compose-recipient-chevron {
+  right: 13px;
+}
+
+.compose-recipient-chevron svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.compose-recipient-select:focus-within .compose-recipient-icon,
+.compose-recipient-select:focus-within .compose-recipient-chevron {
+  color: var(--accent-strong);
+}
+
+html[data-theme="studio"] .compose-recipient-control {
+  border-radius: 12px;
+}
+
+html[data-theme="control"] .compose-recipient-control {
+  border-radius: 6px;
+}
+
+.compose-form textarea {
+  min-height: 12rem;
+  resize: vertical;
+  font: inherit;
+}
+
+.compose-attachments {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.compose-attachment-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.compose-attachment-button {
+  display: inline-flex !important;
+  align-items: center;
+  width: auto !important;
+  margin: 0;
+  cursor: pointer;
+}
+
+.compose-attachment-picker .muted {
+  font-size: 0.82rem;
+}
+
+.compose-attachment-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compose-attachment-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--input);
+}
+
+.compose-attachment-list li > span {
+  min-width: 0;
+  display: grid;
+  gap: 0.12rem;
+}
+
+.compose-attachment-list strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compose-attachment-list small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.compose-attachment-remove {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.65rem;
+}
+
+.compose-actions {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .compose-backdrop {
+    padding: 0;
+    align-items: end;
+  }
+
+  .compose-dialog {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 1rem 1rem 0 0;
+  }
+}

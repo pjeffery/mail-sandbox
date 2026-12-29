@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Sandbox Release Notes</title>
+    <script src="/app-context.js"></script>
+    <script src="/theme-bootstrap.js"></script>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/release-notes.css" />
+    <link rel="stylesheet" href="/focus-glow.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">▣ <span>Mail Sandbox</span></a>
+      <div class="header-actions">
+        <a class="button secondary" href="/">Back to Mail Sandbox</a>
+      </div>
+    </header>
+    <main>
+      <section class="release-panel" aria-labelledby="release-heading">
+        <div class="release-toolbar">
+          <h1 id="release-heading">Release notes</h1>
+          <div class="release-version-control">
+            <label for="release-version">Version</label>
+            <span class="release-select-wrap">
+              <select id="release-version" aria-label="Release version" disabled></select>
+            </span>
+          </div>
+        </div>
+        <p id="release-error" class="error" role="alert" hidden></p>
+        <p id="release-loading" role="status">Loading release notes…</p>
+        <div id="release-content" hidden>
+          <h2 id="release-product"></h2>
+          <p class="release-date">Released: <time id="release-date"></time></p>
+          <h3 id="release-summary"></h3>
+          <ul id="release-changes"></ul>
+          <section id="release-deployment" class="release-deployment" aria-labelledby="release-deployment-heading" hidden>
+            <h3 id="release-deployment-heading">Deployment notes</h3>
+            <div id="release-deployment-notes"></div>
+          </section>
+          <details id="release-technical" class="release-technical" hidden>
+            <summary>Changes in this deployment</summary>
+            <ul id="release-technical-changes"></ul>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Mail Sandbox · <a href="/">Return to mailbox</a> · No external delivery
+    </footer>
+    <aside class="ui-picker" aria-label="Theme selector">
+      <span class="ui-picker-label">Theme</span>
+      <div class="ui-picker-options" role="group" aria-label="Choose theme">
+        <button type="button" data-theme-option="forest" aria-pressed="false">
+          Forest
+        </button>
+        <button type="button" data-theme-option="midnight" aria-pressed="false">
+          Midnight
+        </button>
+        <button
+          type="button"
+          data-theme-option="parchment"
+          aria-pressed="false"
+        >
+          Parchment
+        </button>
+        <button type="button" data-theme-option="studio" aria-pressed="false">
+          Studio
+        </button>
+        <button type="button" data-theme-option="control" aria-pressed="false">
+          Control
+        </button>
+      </div>
+    </aside>
+    <script type="module" src="/release-notes.js"></script>
+  </body>
+</html>

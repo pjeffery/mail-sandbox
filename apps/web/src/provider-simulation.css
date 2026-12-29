@@ -1,0 +1,14 @@
+.provider-simulator-dialog { width: min(66rem, 100%); }
+.simulator-create-form { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; }
+.simulator-create-form label { display: grid; gap: .35rem; }
+.simulator-create-form input, .simulator-create-form select { width: 100%; min-height: 40px; }
+.provider-simulator-secret { display: grid; gap: .7rem; overflow-wrap: anywhere; }
+.provider-secret-row { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.provider-secret-row input { flex: 1 1 12rem; min-width: 0; }
+.simulator-credential-list { list-style: none; margin: 0; padding: 0; }
+.simulator-credential-list li { padding: .65rem 0; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; justify-content: space-between; }
+.simulator-credential-list small { display: block; color: var(--muted); }
+.simulator-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.provider-simulator-events { max-height: 22rem; overflow: auto; }
+.provider-simulator-events table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.provider-simulator-events th, .provider-simulator-events td { padding: .5rem; border-bottom: 1px solid var(--border); text-align: left; overflow-wrap: anywhere; }

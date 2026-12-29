@@ -1,0 +1,32 @@
+.signup-domain {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
+  margin: 26px 0 14px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.signup-domain select {
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--input);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.signup-domain select:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.signup-domain small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}

@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Sandbox Platform</title>
+    <script src="/app-context.js"></script>
+    <script src="/theme-bootstrap.js"></script>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/platform.css" />
+    <link rel="stylesheet" href="/focus-glow.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand" href="/" aria-label="Mail Sandbox mailbox">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3.5 5.5h17v13h-17z" />
+                <path d="m4.5 7 7.5 6 7.5-6" />
+              </svg>
+            </span>
+            <span>Mail Sandbox</span>
+          </a>
+          <span class="admin-context">Platform Admin</span>
+        </div>
+
+        <div class="header-actions">
+          <a class="button header-link" href="/">
+            <span class="header-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 6.5h16v12H4z" />
+                <path d="M8 6.5V4h8v2.5" />
+              </svg>
+            </span>
+            <span>Mailbox</span>
+          </a>
+
+          <details class="account-menu">
+            <summary aria-label="Platform administrator account menu">
+              <span class="platform-avatar-notification-anchor">
+                <span id="viewer-avatar" class="viewer-avatar" aria-hidden="true">A</span>
+                <span id="platform-new-mail-count" class="platform-new-mail-count" aria-hidden="true" hidden></span>
+              </span>
+              <span class="account-menu-label">Account</span>
+              <span class="account-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="account-menu-popover">
+              <span id="viewer" class="account-identity"
+                >Loading administrator session…</span
+              >
+              <a id="service-version" href="/release-notes.html"
+                >Release notes</a
+              >
+              <button id="sign-out" class="menu-action" type="button">
+                Sign out
+              </button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <aside id="platform-new-mail-toast" class="platform-new-mail-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="platform-new-mail-icon" aria-hidden="true">✉</span>
+      <span class="platform-new-mail-copy">
+        <strong id="platform-new-mail-heading"></strong>
+        <span id="platform-new-mail-details"></span>
+      </span>
+      <span class="platform-new-mail-actions">
+        <button id="platform-new-mail-view" type="button">View</button>
+        <button id="platform-new-mail-dismiss" type="button" aria-label="Dismiss new mail notification">×</button>
+      </span>
+    </aside>
+
+    <main class="admin-shell">
+      <div id="error" class="error" hidden></div>
+
+      <section id="dashboard" hidden>
+        <nav class="admin-tabs" aria-label="Platform administration sections">
+          <div role="tablist" aria-label="Platform administration sections">
+            <button
+              id="tab-overview"
+              class="admin-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-overview"
+              tabindex="0"
+              data-admin-tab="overview"
+            >
+              Overview
+            </button>
+            <button
+              id="tab-accounts"
+              class="admin-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-accounts"
+              tabindex="-1"
+              data-admin-tab="accounts"
+            >
+              Accounts
+            </button>
+            <button
+              id="tab-applications"
+              class="admin-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-applications"
+              tabindex="-1"
+              data-admin-tab="applications"
+            >
+              Applications
+            </button>
+            <button
+              id="tab-tenants"
+              class="admin-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-tenants"
+              tabindex="-1"
+              data-admin-tab="tenants"
+            >
+              Tenants
+            </button>
+            <button id="tab-email-policies" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-email-policies" tabindex="-1" data-admin-tab="email-policies">Email Policies</button>
+            <button id="tab-security" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-security" tabindex="-1" data-admin-tab="security">Security</button>
+            <button
+              id="tab-logs"
+              class="admin-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-logs"
+              tabindex="-1"
+              data-admin-tab="logs"
+            >
+              Logs
+            </button>
+          </div>
+        </nav>
+
+        <section
+          id="panel-overview"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-overview"
+          data-admin-panel="overview"
+        >
+          <header class="admin-page-heading">
+            <span class="logs-eyebrow">PLATFORM HEALTH</span>
+            <h1 class="page-title">Overview</h1>
+            <p class="muted">Review mail activity, platform identities and retention settings.</p>
+          </header>
+          <h2 id="overview-metrics-heading" class="admin-section-kicker">Platform at a glance</h2>
+          <div id="cards" class="summary-grid" role="group" aria-labelledby="overview-metrics-heading"></div>
+
+          <section class="surface activity-surface">
+            <div class="activity-heading">
+              <div>
+                <h2>Submission activity</h2>
+                <p id="activity-caption" class="activity-caption">
+                  Daily captured submissions
+                </p>
+              </div>
+              <label class="activity-range-control">
+                <span>Period</span>
+                <select
+                  id="activity-range"
+                  aria-label="Submission activity period"
+                >
+                  <option value="7">7 days</option>
+                  <option value="30" selected>30 days</option>
+                  <option value="90">90 days</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+            </div>
+
+            <form
+              id="activity-custom-range"
+              class="activity-custom-range"
+              hidden
+            >
+              <label
+                >From <input id="activity-start" type="date" required
+              /></label>
+              <label>To <input id="activity-end" type="date" required /></label>
+              <button type="submit">Apply</button>
+            </form>
+
+            <div class="activity-legend" aria-label="Submission source legend">
+              <span class="smtp"><i aria-hidden="true"></i>SMTP</span>
+              <span class="api"><i aria-hidden="true"></i>API</span>
+              <span class="browser"><i aria-hidden="true"></i>Browser</span>
+            </div>
+
+            <div
+              class="daily-chart-scroll"
+              tabindex="0"
+              aria-label="Daily submission activity chart"
+            >
+              <div
+                id="daily-chart"
+                class="daily-chart"
+                role="group"
+                aria-label="Daily submission activity"
+              ></div>
+            </div>
+
+            <div class="activity-selection-toolbar">
+              <div
+                id="activity-selection-status"
+                class="activity-selection-status"
+                role="status"
+                aria-live="polite"
+              >
+                Period totals · Hover or select a day to inspect its figures
+              </div>
+              <button
+                id="activity-reset"
+                class="secondary-action activity-reset"
+                type="button"
+                disabled
+              >
+                Restore period totals
+              </button>
+            </div>
+
+            <div class="period-summary">
+              <div
+                id="activity-summary"
+                class="activity-summary"
+                aria-label="Selected period totals"
+              ></div>
+              <div
+                id="delivery-chart"
+                class="delivery-chart"
+                role="img"
+                aria-label="Submission source totals"
+              ></div>
+            </div>
+          </section>
+
+          <div class="overview-lower">
+            <section class="surface domains-surface">
+              <h2>Identity domains</h2>
+              <p class="muted">Platform-managed test identities. Tenant-restricted domains are managed under Tenants.</p>
+              <div id="domains" class="domains"></div>
+              <form id="internal-domain-form" class="create-account-form">
+                <label class="create-field">
+                  <span class="create-field-label">Add internal domain</span>
+                  <input id="internal-domain" maxlength="253" placeholder="mail-sandbox.internal" required autocomplete="off"/>
+                </label>
+                <p id="internal-domain-risk" class="muted" role="status" aria-live="polite"></p>
+                <label class="create-field domain-risk-ack" id="internal-domain-ack-label" hidden>
+                  <input id="internal-domain-ack" type="checkbox" role="switch" class="settings-switch"/>
+                  <span>I understand this is a non-production test domain and may conflict with a real internet domain.</span>
+                </label>
+                <div class="actions"><button type="submit" class="primary-action">Add internal domain</button></div>
+                <p id="internal-domain-status" class="muted" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section class="surface policy-surface">
+              <h2>Safety &amp; retention</h2>
+              <p id="retention-explanation" class="retention-explanation">Mail is kept while an account is active. After 15 days without a successful sign-in or outgoing message, all mail in that account is deleted. Incoming mail does not reset the clock.</p>
+              <dl id="policy" class="policy"></dl>
+            </section>
+          </div>
+          <details class="admin-about">
+            <summary>Recent platform administration activity</summary>
+            <div id="overview-events" class="extension-list"></div>
+          </details>
+        </section>
+
+        <section
+          id="panel-accounts"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-accounts"
+          data-admin-panel="accounts"
+          hidden
+        >
+          <header class="admin-page-heading">
+            <span class="logs-eyebrow">MAILBOX IDENTITIES &amp; ACCESS</span>
+            <h1 class="page-title">Accounts</h1>
+            <p class="muted">Create test identities, control their access and inspect usage in one place.</p>
+          </header>
+          <section class="surface admin-workflow-hero" aria-labelledby="account-setup-heading">
+            <span class="admin-workflow-icon" aria-hidden="true">◎</span>
+            <div class="admin-workflow-copy">
+              <h2 id="account-setup-heading">Account setup</h2>
+              <p>Create a mailbox identity or configure where captured messages for managed recipients go.</p>
+            </div>
+            <div class="section-actions">
+              <button id="create-mailbox" class="primary-action" type="button" aria-controls="create-panel" aria-expanded="false">
+                <span aria-hidden="true">＋</span><span>Create account</span>
+              </button>
+              <button id="open-recipient-routing" class="secondary-action" type="button" aria-controls="recipient-routing-surface" aria-expanded="false">Recipient routing</button>
+            </div>
+          </section>
+          <section class="surface accounts-surface admin-directory-surface" aria-labelledby="account-directory-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="account-directory-heading">Account directory</h2>
+                <p class="muted">Find mailboxes and administrators, then open the row actions to manage them.</p>
+              </div>
+              <div class="section-actions">
+                <button id="refresh" class="secondary-action" type="button" aria-label="Refresh accounts" title="Refresh accounts">
+                  <span aria-hidden="true">↻</span> Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="account-filters" aria-label="Account filters">
+              <label class="search-field">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <span class="sr-only">Search accounts</span>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Search accounts…"
+                />
+              </label>
+              <select id="status-filter" aria-label="Filter accounts by status">
+                <option value="all">All status</option>
+                <option value="active">Active</option>
+                <option value="disabled">Disabled</option>
+              </select>
+              <select id="role-filter" aria-label="Filter accounts by role">
+                <option value="all">All roles</option>
+                <option value="mailbox">Mailbox</option>
+                <option value="tenant_admin">Tenant admin</option>
+                <option value="platform_admin">Platform admin</option>
+              </select>
+            </div>
+
+            <div
+              id="create-panel"
+              class="provision create-account-panel creation-flyout"
+              role="dialog" aria-modal="true" aria-labelledby="create-account-heading"
+              hidden
+            >
+              <div class="provision-heading">
+                <div>
+                  <span class="eyebrow">New mailbox</span>
+                  <h2 id="create-account-heading">Create account</h2>
+                  <p class="provision-intro">
+                    Create an isolated mailbox for an application, service, or
+                    test environment.
+                  </p>
+                </div>
+                <button id="create-panel-close" class="flyout-close-button creation-flyout-close" type="button" aria-label="Close create account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19 M19 5 5 19"></path></svg></button>
+              </div>
+
+              <form id="create-form" class="create-account-form">
+                <div class="create-field-grid">
+                  <label class="create-field">
+                    <span class="create-field-label">
+                      Identity domain
+                      <span class="field-requirement">Required</span>
+                    </span>
+                    <select id="create-domain" required></select>
+                    <span class="field-hint">
+                      The generated mailbox address will use this domain.
+                    </span>
+                  </label>
+
+                  <label class="create-field">
+                    <span class="create-field-label">
+                      Requestor
+                      <span class="field-optional">Optional</span>
+                    </span>
+                    <input
+                      id="create-requestor"
+                      maxlength="100"
+                      placeholder="Application, service, or team"
+                    />
+                    <span class="field-hint">
+                      Who or what owns this mailbox.
+                    </span>
+                  </label>
+
+                  <label class="create-field">
+                    <span class="create-field-label">
+                      Version
+                      <span class="field-optional">Optional</span>
+                    </span>
+                    <input
+                      id="create-version"
+                      maxlength="100"
+                      placeholder="Release or environment"
+                    />
+                    <span class="field-hint">
+                      Useful for releases, environments, or deployments.
+                    </span>
+                  </label>
+                </div>
+
+                <div class="provision-footer">
+                  <p class="provision-security-note">
+                    <strong>Password security</strong>
+                    A secure password is generated automatically and shown
+                    exactly once after creation.
+                  </p>
+                  <div class="actions provision-actions">
+                    <button
+                      id="create-submit"
+                      type="submit"
+                      class="primary-action"
+                    >
+                      Create mailbox
+                    </button>
+                  </div>
+                </div>
+                <p id="create-account-status" class="muted creation-feedback" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div id="created-credentials" class="credentials" hidden>
+              <div class="credential-copy">
+                <span id="credentials-eyebrow" class="eyebrow"
+                  >MAILBOX CREATED</span
+                >
+                <h3 id="credentials-title">Store these credentials now</h3>
+                <p id="credentials-message" class="muted">
+                  The password cannot be retrieved again from Mail Sandbox.
+                </p>
+              </div>
+              <dl>
+                <div>
+                  <dt>Username</dt>
+                  <dd><code id="created-user"></code></dd>
+                </div>
+                <div>
+                  <dt>Password</dt>
+                  <dd><code id="created-pass"></code></dd>
+                </div>
+                <div>
+                  <dt>SMTP</dt>
+                  <dd><code id="created-smtp"></code></dd>
+                </div>
+              </dl>
+              <div class="actions">
+                <button id="copy-credentials" type="button">
+                  Copy credentials
+                </button>
+                <button
+                  id="dismiss-credentials"
+                  type="button"
+                  class="secondary-action"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+
+            <div id="accounts-table-wrap" class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Messages</th>
+                    <th>Last used</th>
+                    <th><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="accounts"></tbody>
+              </table>
+            </div>
+
+            <div id="accounts-footer" class="table-footer" hidden>
+              <div class="accounts-footer-summary">
+                <span id="accounts-count"></span>
+                <label class="page-size-control">
+                  <span>Rows per page</span>
+                  <select id="accounts-page-size" aria-label="Rows per page">
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="all">All</option>
+                  </select>
+                </label>
+              </div>
+              <nav
+                id="accounts-pagination"
+                class="pagination"
+                aria-label="Account pages"
+              ></nav>
+            </div>
+            <p id="empty" class="empty" hidden>No matching accounts.</p>
+          </section>
+
+          <section class="surface mailbox-test-sessions">
+            <div class="section-heading">
+              <div>
+                <h2>Mailbox test sessions</h2>
+                <p class="muted">
+                  Open several mailbox identities concurrently for test scenarios.
+                  Each test window is short-lived, mailbox-only and independently
+                  revocable.
+                </p>
+              </div>
+              <button
+                id="test-sessions-refresh"
+                class="secondary-action"
+                type="button"
+              >
+                <span aria-hidden="true">↻</span> Refresh
+              </button>
+            </div>
+            <p
+              id="test-sessions-status"
+              class="muted tenant-status"
+              aria-live="polite"
+            ></p>
+            <div id="test-sessions-list" class="table-wrap"></div>
+          </section>
+
+          <details class="admin-about admin-activity-footer accounts-activity-footer">
+            <summary>Recent account administration activity</summary>
+            <div id="accounts-events" class="extension-list"></div>
+          </details>
+        </section>
+
+
+        <section
+          id="panel-applications"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-applications"
+          data-admin-panel="applications"
+          hidden
+        >
+          <div class="logs-page-heading">
+            <span class="logs-eyebrow">INTEGRATIONS &amp; ACCESS</span>
+            <div class="application-title-row">
+              <h1 class="page-title">Applications</h1>
+              <button
+                id="application-help-toggle"
+                class="application-help-toggle"
+                type="button"
+                aria-label="Application help"
+                aria-controls="application-help"
+                aria-expanded="false"
+                title="Application help"
+              >
+                <!-- Font Awesome Free fa-question icon (CC BY 4.0). -->
+                <svg
+                  class="svg-inline--fa fa-question"
+                  data-prefix="fas"
+                  data-icon="question"
+                  viewBox="0 0 384 512"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M202.021 0C122.202 0 70.503 32.703 29.914 91.026c-7.363 10.58-5.093 25.086 5.178 32.874l43.138 32.709c10.373 7.865 25.132 6.026 33.253-4.148 25.049-31.381 43.63-49.449 82.757-49.449 30.764 0 68.816 19.799 68.816 49.631 0 22.552-18.617 34.134-48.993 51.164-35.423 19.86-82.299 44.576-82.299 106.405V320c0 13.255 10.745 24 24 24h72.471c13.255 0 24-10.745 24-24v-5.773c0-42.86 125.268-44.645 125.268-160.627C377.504 66.256 286.902 0 202.021 0zM192 373.459c-38.196 0-69.271 31.075-69.271 69.271 0 38.195 31.075 69.27 69.271 69.27s69.271-31.075 69.271-69.271-31.075-69.27-69.271-69.27z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <p class="muted">Register an application and grant access to specific Tenants without mixing their identities.</p>
+          </div>
+
+          <aside
+            id="application-help"
+            class="application-help-panel"
+            aria-label="Application help"
+            hidden
+          >
+            <strong>Application help</strong>
+            <p>
+              Start with one normal Application credential. It identifies the
+              Application; current capabilities and Tenant Access decide what it
+              may do on each request.
+            </p>
+            <dl>
+              <div>
+                <dt>Capabilities</dt>
+                <dd>What this Application can technically support.</dd>
+              </div>
+              <div>
+                <dt>Tenant Access</dt>
+                <dd>What the Application may do in one specific Tenant.</dd>
+              </div>
+              <div>
+                <dt>Restricted credential</dt>
+                <dd>Optional least-privilege subset for a specific workload.</dd>
+              </div>
+              <div>
+                <dt>Advanced / legacy</dt>
+                <dd>Separate old-style keys kept only for migration compatibility.</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <section class="surface admin-workflow-hero" aria-labelledby="application-setup-heading">
+            <span class="admin-workflow-icon" aria-hidden="true">⬡</span>
+            <div class="admin-workflow-copy">
+              <h2 id="application-setup-heading">Application setup</h2>
+              <p>Register the calling system first. Configure capabilities and Tenant Access in its details.</p>
+            </div>
+            <div class="section-actions">
+              <button id="create-application" class="primary-action" type="button" aria-controls="consumer-form" aria-expanded="false"><span aria-hidden="true">＋</span> Create application</button>
+            </div>
+          </section>
+          <section class="surface applications-surface admin-directory-surface" aria-labelledby="application-directory-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="application-directory-heading">Application directory</h2>
+                <p class="muted">Applications are systems that use Mail Sandbox. Review registered systems and manage their permissions and credentials.</p>
+              </div>
+              <div class="section-actions">
+                <button id="refresh-applications" class="secondary-action" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+              </div>
+            </div>
+
+            <div class="tenant-action-grid">
+              <form
+                id="consumer-form"
+                class="create-account-form tenant-action-card creation-flyout"
+                role="dialog" aria-modal="true" aria-labelledby="create-application-heading" hidden
+              >
+                <div class="tenant-action-heading">
+                  <span class="tenant-action-step" aria-hidden="true">1</span>
+                  <div>
+                    <h3 id="create-application-heading">Create application</h3>
+                    <p class="muted">
+                      Step 1 of 4. Add the system first; creating an Application
+                      does not create or own a Tenant.
+                    </p>
+                  </div>
+                  <button id="consumer-close" class="flyout-close-button creation-flyout-close" type="button" aria-label="Close create application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19 M19 5 5 19"></path></svg></button>
+                </div>
+                <div class="create-field-grid">
+                  <label class="create-field">
+                    <span class="create-field-label">Application name</span>
+                    <input
+                      id="consumer-name"
+                      maxlength="120"
+                      placeholder="Sample-Travel"
+                      required
+                    />
+                  </label>
+                  <label class="create-field">
+                    <span class="create-field-label">Application slug</span>
+                    <input
+                      id="consumer-slug"
+                      maxlength="64"
+                      placeholder="sample-travel"
+                      required
+                    />
+                  </label>
+                </div>
+                <div class="actions">
+                  <button class="primary-action" type="submit">
+                    Create application
+                  </button>
+                </div>
+                <p id="consumer-create-status" class="muted creation-feedback" role="status" aria-live="polite"></p>
+              </form>
+
+
+            </div>
+
+            <p class="muted admin-directory-note">Applications are independent of Tenants. Tenant Access is the relationship that connects them.</p>
+            <p
+              id="application-status"
+              class="muted tenant-status"
+              aria-live="polite"
+            ></p>
+            <div
+              id="application-list"
+              class="table-wrap tenant-table-wrap"
+            ></div>
+          </section>
+          <details class="admin-about">
+            <summary>Recent application administration activity</summary>
+            <div id="application-events" class="extension-list"></div>
+          </details>
+        </section>
+
+        <section
+          id="panel-tenants"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-tenants"
+          data-admin-panel="tenants"
+          hidden
+        >
+          <div class="logs-page-heading">
+            <span class="logs-eyebrow">OWNERSHIP &amp; ISOLATION</span>
+            <h1 class="page-title">Tenants</h1>
+          </div>
+
+          <section class="surface tenant-setup-surface" aria-labelledby="tenant-setup-heading">
+            <div class="section-heading tenant-setup-heading">
+              <span class="tenant-setup-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="11" r="4"></circle>
+                  <path d="M4 26v-3a8 8 0 0 1 16 0v3H4z"></path>
+                  <circle cx="24" cy="12" r="3"></circle>
+                  <path d="M23 19a6 6 0 0 1 5 6"></path>
+                </svg>
+              </span>
+              <div class="tenant-setup-copy">
+                <h2 id="tenant-setup-heading">Tenant setup</h2>
+                <p class="muted">
+                  Create a tenant through four guided steps. Each step unlocks after
+                  its prerequisite is saved. Applications and tenants remain independent.
+                </p>
+              </div>
+              <div class="section-actions">
+                <button id="create-tenant" class="primary-action" type="button" aria-controls="tenant-editor" aria-expanded="false"><span aria-hidden="true">＋</span> Create tenant</button>
+                <button id="refresh-tenants" class="secondary-action" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="surface tenant-directory-surface" aria-labelledby="tenant-directory-heading">
+            <div class="tenant-overview-heading">
+              <div>
+                <h2 id="tenant-directory-heading">Current tenants</h2>
+                <p class="muted">
+                  Review tenant ownership, application access, restricted domains and
+                  service mailboxes.
+                </p>
+              </div>
+              <label class="create-field tenant-filter">
+                <span class="create-field-label">Tenant filter</span>
+                <select id="tenant-namespace-filter">
+                  <option value="">All tenants</option>
+                </select>
+              </label>
+            </div>
+            <div id="tenant-admin-coverage" class="tenant-admin-coverage" role="status" aria-live="polite">
+              Checking administrator coverage…
+            </div>
+            <p
+              id="tenant-status"
+              class="muted tenant-status"
+              aria-live="polite"
+            ></p>
+            <div id="tenant-list" class="table-wrap tenant-table-wrap"></div>
+
+          </section>
+          <details class="admin-about admin-activity-footer">
+            <summary>Recent tenant administration activity</summary>
+            <div id="tenant-events" class="extension-list"></div>
+          </details>
+        </section>
+
+        <form id="tenant-admin-assignment-form" class="create-account-form tenant-action-card creation-flyout"
+          role="dialog" aria-modal="true" aria-labelledby="tenant-admin-assignment-heading" hidden>
+          <div class="tenant-action-heading">
+            <div>
+              <h3 id="tenant-admin-assignment-heading">Assign tenant administrator</h3>
+              <p id="tenant-admin-assignment-tenant" class="muted"></p>
+            </div>
+            <button id="tenant-admin-assignment-close" class="flyout-close-button creation-flyout-close" type="button" aria-label="Close administrator assignment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19 M19 5 5 19"></path></svg></button>
+          </div>
+          <p class="muted">Choose an existing active, non-expiring Mail Sandbox account.</p>
+          <div class="create-field" id="tenant-admin-account-picker">
+            <label class="create-field-label" for="tenant-admin-account-search">Existing email account</label>
+            <div class="tenant-account-combobox">
+              <input id="tenant-admin-account-search" type="text" role="combobox" aria-autocomplete="list"
+                aria-expanded="false" aria-controls="tenant-admin-account-list" aria-describedby="tenant-admin-account-results"
+                placeholder="Search or select an email account" autocomplete="off" spellcheck="false" />
+              <button id="tenant-admin-account-toggle" type="button" tabindex="-1" aria-label="Show existing email accounts" aria-controls="tenant-admin-account-list" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+            <div class="tenant-account-popup" id="tenant-admin-account-popup" hidden>
+              <div id="tenant-admin-account-list" role="listbox" aria-label="Existing email accounts"></div>
+              <p id="tenant-admin-account-results" class="muted" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <label class="create-field domain-risk-ack">
+            <input id="tenant-admin-authority-confirmed" type="checkbox" role="switch" class="settings-switch" required />
+            <span>I have independently verified this account holder's authority to administer this tenant.</span>
+          </label>
+          <p class="muted">This grants Tenant Admin access only to the selected tenant. The privilege change is audited.</p>
+          <div class="actions">
+            <button id="tenant-admin-assignment-submit" class="primary-action" type="submit" disabled>Assign administrator</button>
+            <button id="tenant-admin-assignment-cancel" class="secondary-action" type="button">Cancel</button>
+          </div>
+          <p id="tenant-admin-assignment-status" class="muted creation-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="tenant-deletion-review-dialog" class="tenant-deletion-review-dialog creation-flyout"
+          role="dialog" aria-modal="true" aria-labelledby="tenant-deletion-review-title" hidden>
+          <div class="tenant-deletion-review-header tenant-action-heading">
+            <div>
+              <span class="logs-eyebrow">PLATFORM ADMIN · READ-ONLY PREFLIGHT</span>
+              <h2 id="tenant-deletion-review-title">Review Tenant deletion dependencies</h2>
+              <p id="tenant-deletion-review-tenant" class="muted"></p>
+              <p class="muted">This is not a deletion request. It does not disable, modify or remove any Tenant resource.</p>
+            </div>
+            <button id="tenant-deletion-review-close" class="flyout-close-button creation-flyout-close" type="button" aria-label="Close dependency review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+          </div>
+          <div id="tenant-deletion-review-details" aria-live="polite">Loading dependencies…</div>
+          <div class="tenant-deletion-review-actions">
+            <button id="tenant-deletion-review-record" class="secondary-action" type="button" disabled>
+              Record blocked review
+            </button>
+            <button id="tenant-deletion-authority-load" class="secondary-action" type="button">Load latest consent request</button>
+            <button id="tenant-deletion-authority-request" class="secondary-action" type="button" disabled>Request owner consent</button>
+            <button id="tenant-deletion-authority-confirm" class="secondary-action" type="button" disabled>Independent Admin confirm</button>
+          </div>
+          <p id="tenant-deletion-review-status" class="muted" role="status" aria-live="polite"></p>
+        </aside>
+
+            <div id="tenant-editor-layer" class="tenant-editor-layer" hidden>
+              <button
+                id="tenant-editor-backdrop"
+                class="tenant-editor-backdrop"
+                type="button"
+                aria-label="Close tenant editor"
+              ></button>
+              <aside
+                id="tenant-editor"
+                class="tenant-editor"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="tenant-editor-title"
+              >
+                <header class="tenant-editor-header">
+                  <div>
+                    <span class="tenant-editor-eyebrow">Edit</span>
+                    <h2 id="tenant-editor-title">Tenant</h2>
+                    <p id="tenant-editor-subtitle" class="muted"></p>
+                  </div>
+                  <button
+                    id="tenant-editor-close"
+                    class="tenant-editor-close flyout-close-button"
+                    type="button"
+                    aria-label="Close editor"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" aria-hidden="true"
+                      focusable="false">
+                      <path d="M5 5 19 19 M19 5 5 19"></path>
+                    </svg>
+                  </button>
+                </header>
+                <div id="tenant-editor-content" class="tenant-editor-content"></div>
+                <section id="tenant-wizard" class="tenant-wizard" aria-label="Create tenant wizard" hidden>
+                  <nav class="tenant-wizard-progress" aria-label="Tenant setup steps">
+                    <button type="button" data-tenant-wizard-step="1"><span>1</span> Tenant</button>
+                    <button type="button" data-tenant-wizard-step="2" disabled><span>2</span> Access</button>
+                    <button type="button" data-tenant-wizard-step="3" disabled><span>3</span> Domain</button>
+                    <button type="button" data-tenant-wizard-step="4" disabled><span>4</span> Mailbox</button>
+                  </nav>
+                  <p id="tenant-wizard-context" class="muted" role="status"></p>
+                  <div class="tenant-action-grid tenant-wizard-forms">
+              <form
+                id="namespace-form"
+                class="create-account-form tenant-action-card tenant-wizard-form"
+                data-tenant-wizard-form="1" hidden
+              >
+                <div class="tenant-action-heading">
+                  <span class="tenant-action-step" aria-hidden="true">1</span>
+                  <div>
+                    <h3 id="create-tenant-heading">Create tenant</h3>
+                    <p class="muted">
+                      Step 1 of 4. Create the mail-space isolation boundary;
+                      no Application receives access automatically.
+                    </p>
+                  </div>
+                </div>
+                <div class="create-field-grid">
+                  <label class="create-field create-field--wide">
+                    <span class="create-field-label">Tenant name</span>
+                    <input
+                      id="namespace-name"
+                      maxlength="120"
+                      placeholder="Degrassi"
+                      required
+                    />
+                  </label>
+                  <label class="create-field create-field--wide">
+                    <span class="create-field-label">Initial Tenant Admin</span>
+                    <select id="namespace-initial-admin" required>
+                      <option value="">Loading eligible accounts…</option>
+                    </select>
+                    <span class="muted">Choose an active, non-expiring mailbox account. Its Tenant Admin access is assigned atomically when the Tenant is created.</span>
+                  </label>
+                </div>
+                <div class="actions">
+                  <button class="primary-action" type="submit">
+                    Create tenant
+                  </button>
+                </div>
+                <p id="namespace-create-status" class="muted creation-feedback" role="status" aria-live="polite"></p>
+              </form>
+
+              <form
+                id="namespace-binding-form"
+                class="create-account-form tenant-action-card tenant-wizard-form"
+                data-tenant-wizard-form="2" hidden
+              >
+                <div class="tenant-action-heading">
+                  <span class="tenant-action-step" aria-hidden="true">2</span>
+                  <div>
+                    <h3>Grant application access</h3>
+                    <p class="muted">
+                      Step 2 of 4. Connect an existing Application to this Tenant.
+                      The relationship is Tenant Access; neither side owns the other.
+                    </p>
+                  </div>
+                </div>
+                <div class="create-field-grid">
+                  <label class="create-field">
+                    <span class="create-field-label">Application</span>
+                    <select id="binding-consumer" required></select>
+                  </label>
+                  <label class="create-field tenant-wizard-managed-tenant">
+                    <span class="create-field-label">Tenant</span>
+                    <select id="binding-namespace" required></select>
+                  </label>
+                  <details class="tenant-action-advanced create-field--wide">
+                    <summary>Advanced integration metadata</summary>
+                    <label class="create-field">
+                      <span class="create-field-label"
+                        >External reference
+                        <span class="field-optional">Optional</span></span
+                      >
+                      <input
+                        id="binding-external-ref"
+                        maxlength="200"
+                        placeholder="Application tenant or organisation ID"
+                      />
+                      <small class="field-hint">
+                        Use only when the Application needs an opaque reference
+                        to locate this Tenant Access. It is not the Tenant's
+                        identity or display name.
+                      </small>
+                    </label>
+                  </details>
+                </div>
+                <div class="actions">
+                  <button class="primary-action" type="submit">
+                    Grant access
+                  </button>
+                </div>
+              </form>
+
+              <form
+                id="restricted-domain-form"
+                class="create-account-form tenant-action-card tenant-wizard-form"
+                data-tenant-wizard-form="3" hidden
+              >
+                <div class="tenant-action-heading">
+                  <span class="tenant-action-step" aria-hidden="true">3</span>
+                  <div>
+                    <h3>Configure tenant mail domain</h3>
+                    <p class="muted">
+                      Step 3 of 4. Reserve a synthetic mail domain owned by
+                      exactly one Tenant.
+                    </p>
+                  </div>
+                </div>
+                <div class="create-field-grid">
+                  <label class="create-field tenant-wizard-managed-tenant">
+                    <span class="create-field-label">Tenant</span>
+                    <select id="restricted-domain-namespace" required></select>
+                  </label>
+                  <label class="create-field">
+                    <span class="create-field-label">Restricted domain</span>
+                    <input
+                      id="restricted-domain"
+                      maxlength="253"
+                      placeholder="school.example"
+                      required
+                    />
+                  </label>
+                </div>
+                <p id="restricted-domain-risk" class="muted" role="status" aria-live="polite"></p>
+                <label class="create-field domain-risk-ack" id="restricted-domain-ack-label" hidden>
+                  <input id="restricted-domain-ack" type="checkbox" role="switch" class="settings-switch"/>
+                  <span>I acknowledge the public/unknown TLD risk; this is a Tenant-owned sandbox domain only.</span>
+                </label>
+                <div class="actions">
+                  <button class="primary-action" type="submit">
+                    Add restricted domain
+                  </button>
+                </div>
+              </form>
+
+              <form
+                id="tenant-mailbox-form"
+                class="create-account-form tenant-action-card tenant-wizard-form"
+                data-tenant-wizard-form="4" hidden
+              >
+                <div class="tenant-action-heading">
+                  <span class="tenant-action-step" aria-hidden="true">4</span>
+                  <div>
+                    <h3>Create service mailbox</h3>
+                    <p class="muted">
+                      Step 4 of 4. Create an exact service identity inside
+                      the Tenant's restricted mail domain. The generated SMTP
+                      password is shown once only.
+                    </p>
+                  </div>
+                </div>
+                <div class="create-field-grid">
+                  <label class="create-field tenant-wizard-managed-tenant">
+                    <span class="create-field-label">Tenant</span>
+                    <select id="tenant-mailbox-namespace" required></select>
+                  </label>
+                  <label class="create-field">
+                    <span class="create-field-label">Local part</span>
+                    <input
+                      id="tenant-mailbox-local-part"
+                      maxlength="64"
+                      placeholder="no-reply"
+                      autocomplete="off"
+                      required
+                    />
+                  </label>
+                  <label class="create-field">
+                    <span class="create-field-label">Restricted domain</span>
+                    <select id="tenant-mailbox-domain" required></select>
+                  </label>
+                  <label class="create-field">
+                    <span class="create-field-label"
+                      >Requestor
+                      <span class="field-optional">Optional</span></span
+                    >
+                    <input
+                      id="tenant-mailbox-requestor"
+                      maxlength="100"
+                      placeholder="Sample-Travel development"
+                    />
+                  </label>
+                </div>
+                <p class="muted">
+                  Exact address:
+                  <strong
+                    ><code id="tenant-mailbox-preview"
+                      >Choose a tenant and domain</code
+                    ></strong
+                  >
+                </p>
+                <div class="actions">
+                  <button
+                    id="tenant-mailbox-submit"
+                    class="primary-action"
+                    type="submit"
+                  >
+                    Create service mailbox
+                  </button>
+                </div>
+              </form>
+            </div>
+                  <div id="tenant-wizard-summary" class="tenant-wizard-summary" hidden>
+                    <h3 id="tenant-wizard-summary-title"></h3>
+                    <p id="tenant-wizard-summary-detail" class="muted"></p>
+                    <button id="tenant-wizard-next" class="primary-action" type="button">Continue</button>
+                  </div>
+                  <div id="tenant-wizard-credentials" class="tenant-wizard-summary" hidden>
+                    <h3>Service mailbox created</h3>
+                    <p>Copy these credentials now. The password will not be shown again.</p>
+                    <dl>
+                      <dt>Mailbox address</dt><dd><code id="tenant-wizard-created-user"></code></dd>
+                      <dt>Password</dt><dd><code id="tenant-wizard-created-password"></code></dd>
+                      <dt>SMTP</dt><dd><code id="tenant-wizard-created-smtp"></code></dd>
+                    </dl>
+                    <div class="actions">
+                      <button id="tenant-wizard-copy" class="secondary-action" type="button">Copy credentials</button>
+                      <button id="tenant-wizard-finish" class="primary-action" type="button">Finish</button>
+                    </div>
+                  </div>
+                  <p id="tenant-wizard-status" class="tenant-wizard-feedback" role="status" aria-live="polite"></p>
+                </section>
+                <footer id="tenant-editor-footer" class="tenant-editor-footer">
+                  <div class="tenant-editor-feedback">
+                    <span id="tenant-editor-dirty" class="tenant-unsaved" hidden>
+                      Unsaved changes
+                    </span>
+                    <span
+                      id="tenant-editor-message"
+                      class="muted"
+                      role="status"
+                      aria-live="polite"
+                    ></span>
+                  </div>
+                  <button
+                    id="tenant-editor-update"
+                    class="primary-action"
+                    type="button"
+                    disabled
+                  >Update</button>
+                </footer>
+              </aside>
+            </div>
+
+
+        <section id="panel-email-policies" class="tab-panel" role="tabpanel" aria-labelledby="tab-email-policies" data-admin-panel="email-policies" hidden>
+          <header class="admin-page-heading">
+            <span class="logs-eyebrow">SENDER REPLY HANDLING</span>
+            <h1 class="page-title">Email Policies</h1>
+            <p class="muted">Define how replies to captured messages are handled without changing the original mail or enabling external delivery.</p>
+          </header>
+          <section class="surface admin-workflow-hero" aria-labelledby="policy-setup-heading">
+            <span class="admin-workflow-icon" aria-hidden="true">↪</span>
+            <div class="admin-workflow-copy">
+              <h2 id="policy-setup-heading">Policy setup</h2>
+              <p>Choose a sender and submitting mailbox, then set the reply mode and responsible owner.</p>
+            </div>
+            <div class="section-actions">
+              <button id="email-policy-new" type="button" class="primary-action"><span aria-hidden="true">＋</span> Create policy</button>
+            </div>
+          </section>
+          <p class="admin-page-note">Sender profiles are bound to a submitting mailbox. Shared credentials do not identify an Application or grant Tenant Access; normal local capture remains unchanged.</p>
+          <details class="surface email-policy-diagram-disclosure">
+            <summary><span>How a reply is handled</span><span class="muted">View reply routing diagram</span></summary>
+          <figure
+            class="surface admin-diagram email-policy-diagram"
+            aria-labelledby="email-policy-diagram-title"
+            aria-describedby="email-policy-diagram-note"
+          >
+            <figcaption class="admin-diagram__caption">
+              <h3 id="email-policy-diagram-title" class="sr-only">How a reply is handled</h3>
+              <p>For an active sender policy, the selected mode determines where a sandbox reply can go.</p>
+            </figcaption>
+            <div class="admin-diagram__start">
+              <span class="admin-diagram__eyebrow">Starting point</span>
+              <strong>Someone replies to a captured email</strong>
+            </div>
+            <div class="admin-diagram__connector" aria-hidden="true"></div>
+            <p class="admin-diagram__decision">Configured reply policy</p>
+            <ol class="admin-diagram__paths">
+              <li class="admin-diagram__path admin-diagram__path--success">
+                <h4>Replies monitored</h4>
+                <p>Use the original Reply-To or From, but only if it resolves to an active local mailbox in the policy scope.</p>
+                <p class="admin-diagram__outcome"><span class="admin-diagram__dot" aria-hidden="true"></span><strong>In-scope local mailbox</strong> or reply unavailable</p>
+              </li>
+              <li class="admin-diagram__path admin-diagram__path--info">
+                <h4>Replies redirected</h4>
+                <p>Use the explicitly configured active local destination rather than the original reply header.</p>
+                <p class="admin-diagram__outcome"><span class="admin-diagram__dot" aria-hidden="true"></span><strong>Designated local mailbox</strong></p>
+              </li>
+              <li class="admin-diagram__path admin-diagram__path--danger">
+                <h4>Replies not accepted</h4>
+                <p>Do not accept a reply for this sender; show the supplied alternative contact guidance.</p>
+                <p class="admin-diagram__outcome"><span class="admin-diagram__dot" aria-hidden="true"></span><strong>No reply delivery</strong></p>
+              </li>
+            </ol>
+            <p id="email-policy-diagram-note" class="admin-diagram__note">
+              All destinations stay inside Mail Sandbox. The optional submission-origin fallback is only available
+              when no Reply-To is declared and the submitting mailbox is active and in scope; it never overrides
+              an invalid declared Reply-To or a Replies not accepted policy. Captured headers stay unchanged.
+            </p>
+          </figure>
+          </details>
+          <details id="email-policy-help" class="surface email-policy-help">
+            <summary>How email policies work</summary>
+            <div class="email-policy-help-body">
+              <p><strong>An email policy controls reply behaviour for one sender address.</strong> It does not create a mailbox, change normal capture, or enable external delivery.</p>
+
+              <h3>What each field means</h3>
+              <dl class="email-policy-help-fields">
+                <div><dt>Sender address</dt><dd>The From address this explicit policy applies to.</dd></div>
+                <div><dt>Submitting mailbox</dt><dd>The authenticated Mail Sandbox mailbox authorised to submit mail as that sender. For Tenant-owned addresses it must be in the same Tenant scope.</dd></div>
+                <div><dt>Replies monitored</dt><dd>Allow replies only when the original Reply-To or From resolves to an active local mailbox in the policy scope. The configured monitored destination establishes the permitted local scope; it does not silently replace an unavailable declared Reply-To.</dd></div>
+                <div><dt>Replies redirected</dt><dd>Send sandbox replies to the explicitly configured active local destination instead of the original header destination.</dd></div>
+                <div><dt>Replies not accepted</dt><dd>Disable replies for this sender. Alternative contact information is required so the reason and next step can be shown clearly.</dd></div>
+                <div><dt>Submission-origin fallback</dt><dd>Optional. When no Reply-To is declared, allow the original authenticated submitting mailbox to receive the reply. It is never used for “Replies not accepted” and cannot cross Tenant scope.</dd></div>
+                <div><dt>Responsible owner</dt><dd>The person or team accountable for the policy. This is administrative metadata, not a delivery target.</dd></div>
+                <div><dt>Alternative contact</dt><dd>Human-readable guidance shown when a reply cannot be accepted. It is especially important for no-reply senders.</dd></div>
+                <div><dt>Lifecycle</dt><dd><strong>Active</strong> applies the policy. <strong>Retired</strong> keeps the policy definition but makes it inactive. Use <strong>Delete policy</strong> for a policy that should never have existed.</dd></div>
+              </dl>
+
+              <h3>Common patterns</h3>
+              <div class="email-policy-help-examples">
+                <p><strong>No-reply sender:</strong> choose <em>Replies not accepted</em>, identify the owner, and provide a useful alternative contact.</p>
+                <p><strong>Monitored notifications:</strong> choose <em>Replies monitored</em> when the application supplies a valid Reply-To or From that maps to an active local mailbox.</p>
+                <p><strong>Fixed support destination:</strong> choose <em>Replies redirected</em> when every sandbox reply should go to one specific local mailbox.</p>
+              </div>
+
+              <h3>Retire, delete or test?</h3>
+              <p><strong>Retire</strong> an intentional policy that is no longer active. <strong>Delete</strong> a policy created in error; captured messages keep their stored snapshots, but the deleted policy no longer grants live reply authority. Use the simulation controls below to test reply and SMTP-recipient decisions without sending or capturing mail.</p>
+            </div>
+          </details>
+
+          <section class="surface policy-directory-surface" aria-labelledby="policy-directory-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="policy-directory-heading">Configured sender policies</h2>
+                <p class="muted">Review lifecycle and reply destination before editing an existing sender policy.</p>
+              </div>
+              <button id="email-policies-refresh" type="button" class="secondary-action"><span aria-hidden="true">↻</span> Refresh</button>
+            </div>
+            <div id="email-policy-list" class="policy-list-body"></div>
+          </section>
+          <form id="email-policy-form" class="surface" hidden>
+            <div class="email-policy-editor-header">
+              <h3 id="email-policy-heading">Create policy</h3>
+              <button id="email-policy-close" class="flyout-close-button" type="button" aria-label="Close policy editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19 M19 5 5 19"></path></svg></button>
+            </div>
+            <label>Sender address<input id="email-policy-address" type="email" maxlength="254" required></label>
+            <label>Submitting mailbox<select id="email-policy-submitter" aria-label="Submitting mailbox" required></select></label>
+            <label>Reply policy<select id="email-policy-mode" aria-label="Reply policy" required><option value="" disabled selected>Select a reply policy</option><option value="monitored">Replies monitored</option><option value="not_accepted">Replies not accepted</option><option value="redirected">Replies redirected</option></select></label>
+            <label id="email-policy-destination-label">Monitored destination<select id="email-policy-destination" aria-label="Monitored destination"><option value="" disabled selected>Select an active mailbox</option></select></label>
+            <label><input id="email-policy-fallback" type="checkbox" role="switch" class="settings-switch">Allow submission-origin fallback when no Reply-To is declared</label>
+            <label>Responsible owner<input id="email-policy-owner" maxlength="120" required></label>
+            <label>Alternative contact information<input id="email-policy-contact" maxlength="500"></label>
+            <label>Lifecycle<select id="email-policy-lifecycle" aria-label="Lifecycle" required><option value="" disabled selected>Select a lifecycle state</option><option value="active">Active</option><option value="retired">Retired</option></select></label>
+            <p>Inbound behaviour: capture only. Bounce handling: preserved, awaiting verification. Neither setting creates a mailbox or external delivery.</p>
+            <button type="submit">Save policy</button><button id="email-policy-delete" class="danger-text" type="button" hidden disabled>Delete policy</button>
+            <p id="email-policy-feedback" role="status"></p>
+          </form>
+          <section class="surface email-policy-simulation" aria-labelledby="policy-test-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="policy-test-heading">Test without sending mail</h2>
+                <p class="muted">Select a saved active policy to simulate a reply or SMTP recipient rejection. Normal capture is unaffected.</p>
+              </div>
+            </div>
+            <div class="section-actions">
+              <button id="email-policy-test-reply" type="button" disabled>Simulate reply</button>
+              <button id="email-policy-test-smtp" type="button" disabled>Simulate SMTP recipient</button>
+            </div>
+            <p id="email-policy-test-result" role="status"></p>
+          </section>
+          <details class="admin-about">
+            <summary>Recent email policy administration activity</summary>
+            <div id="email-policy-events" class="extension-list"></div>
+          </details>
+        </section>
+        <section
+          id="panel-security"
+          class="tab-panel security-page"
+          role="tabpanel"
+          aria-labelledby="tab-security"
+          data-admin-panel="security"
+          hidden
+        >
+          <div class="logs-page-heading security-page-header">
+            <span class="logs-eyebrow">CONNECTION MONITORING</span>
+            <h1 class="page-title">Security</h1>
+            <p class="muted">Manage recognised connection sources and review activity from unfamiliar addresses. No access rules are changed here.</p>
+          </div>
+          <p class="admin-page-note security-page-note"><strong>Classification, not blocking.</strong> A foreign connection is simply one not on your known list. Use Logs to inspect detailed events before drawing conclusions.</p>
+
+          <section class="surface security-management security-card" aria-labelledby="security-known-heading">
+            <div class="security-card-heading">
+              <div>
+                <h2 id="security-known-heading">Known IP addresses</h2>
+                <p class="muted">Add the IP addresses or networks you expect to connect to Mail Sandbox.</p>
+              </div>
+              <button id="security-known-open" type="button" class="primary-action" aria-haspopup="dialog" aria-controls="security-known-dialog">Add known IP</button>
+            </div>
+            <p id="security-known-status" class="security-feedback" role="status" aria-live="polite" hidden></p>
+            <div id="security-known-list" class="security-scroll-region"></div>
+          </section>
+
+          <dialog id="security-known-dialog" class="security-known-dialog" aria-labelledby="security-known-dialog-heading" aria-modal="true">
+            <div class="security-known-dialog-header">
+              <div>
+                <span class="tenant-editor-eyebrow">Create</span>
+                <h2 id="security-known-dialog-heading">Add known IP</h2>
+                <p class="muted">Recognise an expected connection source. This does not change firewall or access rules.</p>
+              </div>
+              <button id="security-known-close" class="flyout-close-button" type="button" aria-label="Close known IP editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5 19 19 M19 5 5 19"></path></svg></button>
+            </div>
+            <form id="security-known-form" class="security-known-form">
+              <label class="security-field" for="security-known-network">
+                <span>IP address or network</span>
+                <input id="security-known-network" name="network" placeholder="e.g. 192.168.0.0/24" required maxlength="64" autocomplete="off" spellcheck="false">
+              </label>
+              <label class="security-field" for="security-known-label">
+                <span>Description</span>
+                <input id="security-known-label" name="label" placeholder="e.g. Internal network" required maxlength="120">
+              </label>
+              <button type="submit" id="security-known-save" class="security-form-action">Add known IP</button>
+              <p id="security-known-feedback" class="security-feedback" role="status" aria-live="polite" hidden></p>
+            </form>
+          </dialog>
+
+          <div class="security-activity-tabs logs-view-tabs">
+            <div role="tablist" aria-label="Security activity">
+              <button id="security-activity-tab-ports" class="logs-view-tab" type="button" role="tab" aria-selected="true" aria-controls="security-port-panel" data-security-activity-tab="ports">Live port activity</button>
+              <button id="security-activity-tab-foreign" class="logs-view-tab" type="button" role="tab" aria-selected="false" aria-controls="security-history-panel" tabindex="-1" data-security-activity-tab="foreign">Foreign SMTP connections</button>
+            </div>
+          </div>
+
+          <section id="security-port-panel" class="surface security-management security-card" role="tabpanel" aria-labelledby="security-activity-tab-ports" data-security-activity-panel="ports">
+            <div class="security-card-heading security-history-heading">
+              <div>
+                <h2 id="security-port-heading">Live port activity</h2>
+                <p class="muted">Recent sanitised events from SMTP (2525), IMAPS (993) and API (18080). Counts reflect retained application events, not all network traffic.</p>
+              </div>
+              <button type="button" id="security-port-refresh" class="secondary-action"><span aria-hidden="true">↻</span> Refresh</button>
+            </div>
+            <div id="security-port-summary" class="security-counter-grid" aria-live="polite"></div>
+            <div id="security-port-list" class="security-scroll-region"></div>
+            <p id="security-port-status" class="security-footnote" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="security-history-panel" class="surface security-management security-card" role="tabpanel" aria-labelledby="security-activity-tab-foreign" data-security-activity-panel="foreign" hidden>
+            <div class="security-card-heading security-history-heading">
+              <div>
+                <h2 id="security-history-heading">Foreign SMTP connections</h2>
+                <p class="muted">Connection totals for addresses not on your known list, grouped by day and result.</p>
+              </div>
+              <div class="security-history-actions">
+                <label class="security-field" for="security-history-days">
+                  <span>Period</span>
+                  <select id="security-history-days">
+                    <option value="7">7 days</option>
+                    <option value="30" selected>30 days</option>
+                    <option value="90">90 days</option>
+                    <option value="365">365 days</option>
+                    <option value="0">All history</option>
+                  </select>
+                </label>
+                <button type="button" id="security-refresh" class="secondary-action"><span aria-hidden="true">↻</span> Refresh</button>
+              </div>
+            </div>
+            <div id="security-history-list" class="security-scroll-region"></div>
+            <div class="security-pagination">
+              <span id="security-history-status" class="muted" role="status" aria-live="polite"></span>
+              <div id="security-pagination-controls" class="security-pagination-controls" hidden>
+                <button type="button" id="security-history-previous" class="secondary-action" disabled>Previous</button>
+                <button type="button" id="security-history-next" class="secondary-action" disabled>Next</button>
+              </div>
+            </div>
+            <p class="security-footnote">Foreign means unrecognised, not necessarily malicious. Changing the known list reclassifies saved records without deleting them. History begins at deployment; select a source IP to search its detailed events in <strong>Logs → SMTP security</strong> while the log file is retained.</p>
+          </section>
+          <details class="admin-about admin-activity-footer">
+            <summary>Recent security administration activity</summary>
+            <div id="security-events" class="extension-list"></div>
+          </details>
+        </section>
+        <section
+          id="panel-logs"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-logs"
+          data-admin-panel="logs"
+          hidden
+        >
+          <div class="logs-page-heading">
+            <span class="logs-eyebrow">READ-ONLY OPERATIONS</span>
+            <h1 class="page-title">Logs</h1>
+            <p class="muted">Inspect application, SMTP security and captured port activity. Views are read-only and bounded by server retention.</p>
+          </div>
+
+          <nav class="logs-view-tabs" aria-label="Log views">
+            <div role="tablist" aria-label="Log views">
+              <button
+                id="log-view-tab-application"
+                class="logs-view-tab"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="application-log-surface"
+                data-log-view-tab="application"
+              >
+                Application log
+              </button>
+              <button
+                id="log-view-tab-smtp-security"
+                class="logs-view-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="smtp-security-surface"
+                tabindex="-1"
+                data-log-view-tab="smtp-security"
+              >
+                SMTP security
+              </button>
+              <button
+                id="log-view-tab-port-activity"
+                class="logs-view-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="port-activity-surface"
+                tabindex="-1"
+                data-log-view-tab="port-activity"
+              >
+                Port activity
+              </button>
+            </div>
+          </nav>
+
+          <section
+            id="application-log-surface"
+            class="surface logs-surface"
+            role="tabpanel"
+            aria-labelledby="log-view-tab-application"
+            data-log-view-panel="application"
+          >
+            <div class="log-panel-heading">
+              <div id="log-meta" class="log-meta"></div>
+              <div class="log-panel-controls">
+                <div class="log-controls">
+                  <label class="inline-control">
+                    <span>Lines</span>
+                    <select id="log-lines" aria-label="Lines">
+                      <option value="100">100</option>
+                      <option value="200" selected>200</option>
+                      <option value="500">500</option>
+                    </select>
+                  </label>
+                  <button
+                    id="refresh-logs"
+                    class="secondary-action"
+                    type="button"
+                  >
+                    <span aria-hidden="true">↻</span> Refresh
+                  </button>
+                </div>
+                <span id="log-tail-badge" class="badge" hidden
+                  >Recent tail only</span
+                >
+              </div>
+            </div>
+
+            <div class="log-state">
+              <div class="log-content">
+                <p id="log-notice" class="muted" hidden></p>
+                <pre
+                  id="application-log"
+                  class="application-log"
+                  tabindex="0"
+                  hidden
+                ></pre>
+                <details class="admin-about">
+                  <summary>About administrator logs</summary>
+                  <p class="muted">
+                    Mail Sandbox reads only the server-configured administrator
+                    log and returns a bounded, defensively redacted recent tail.
+                    The browser cannot choose a filesystem path.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section id="port-activity-surface" class="surface admin-extension-surface smtp-security-surface" role="tabpanel" aria-labelledby="log-view-tab-port-activity" data-log-view-panel="port-activity" hidden>
+            <div class="section-heading">
+              <div>
+                <h2>Port activity</h2>
+                <p class="muted">Sanitised application events for SMTP, IMAPS and HTTP API. This is not packet or command capture.</p>
+              </div>
+              <button id="port-activity-refresh" type="button" class="secondary-action"><span aria-hidden="true">↻</span> Refresh</button>
+            </div>
+            <form id="port-activity-filters" class="smtp-security-filters">
+              <label class="security-field" for="port-activity-port"><span>Service / port</span>
+                <select id="port-activity-port">
+                  <option value="">All ports</option>
+                  <option value="2525">SMTP · 2525</option>
+                  <option value="993">IMAPS · 993</option>
+                  <option value="18080">API · 18080</option>
+                </select>
+              </label>
+              <label class="security-field" for="port-activity-ip"><span>Source IP</span>
+                <input id="port-activity-ip" type="text" placeholder="IPv4 or IPv6 (optional)" autocomplete="off" spellcheck="false" maxlength="64">
+              </label>
+              <label class="security-field" for="port-activity-event"><span>Event contains</span>
+                <input id="port-activity-event" type="text" placeholder="e.g. auth_failure" autocomplete="off" spellcheck="false" maxlength="64">
+              </label>
+              <label class="security-field" for="port-activity-day"><span>UTC day</span>
+                <input id="port-activity-day" type="date">
+              </label>
+              <button type="submit" class="secondary-action">Search</button>
+              <button id="port-activity-clear" type="button" class="secondary-action">Clear</button>
+            </form>
+            <p class="muted smtp-security-note">Filtered results are drawn from the recent retained observer sample. Routine successful API requests, individual protocol commands and traffic blocked before the app are not captured.</p>
+            <div id="port-activity-counters" class="security-counter-grid"></div>
+            <div id="port-activity-events" class="security-scroll-region"></div>
+            <div class="smtp-security-pagination">
+              <span id="port-activity-status" role="status" aria-live="polite" class="muted"></span>
+              <button id="port-activity-older" type="button" class="secondary-action" hidden>Older events</button>
+            </div>
+          </section>
+          <details class="admin-about">
+            <summary>Recent platform administration activity</summary>
+            <div id="logs-events" class="extension-list"></div>
+          </details>
+        </section>
+      </section>
+    </main>
+    <aside class="ui-picker" aria-label="Theme selector">
+      <span class="ui-picker-label">Theme</span>
+      <div class="ui-picker-options" role="group" aria-label="Choose theme">
+        <button type="button" data-theme-option="forest" aria-pressed="false">
+          Forest
+        </button>
+        <button type="button" data-theme-option="midnight" aria-pressed="false">
+          Midnight
+        </button>
+        <button
+          type="button"
+          data-theme-option="parchment"
+          aria-pressed="false"
+        >
+          Parchment
+        </button>
+        <button type="button" data-theme-option="studio" aria-pressed="false">
+          Studio
+        </button>
+        <button type="button" data-theme-option="control" aria-pressed="false">
+          Control
+        </button>
+      </div>
+    </aside>
+    <script src="/session-guard.js"></script>
+    <script type="module" src="/platform.js"></script>
+  </body>
+</html>

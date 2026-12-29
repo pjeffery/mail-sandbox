@@ -1,0 +1,123 @@
+.mailbox-folder-tabs {
+  display: flex;
+  gap: 0;
+  margin: 0.35rem 0 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mailbox-folder-tabs button {
+  border-radius: 0.45rem 0.45rem 0 0;
+  border-bottom-color: transparent;
+  margin-bottom: -1px;
+}
+
+/* Join neighbouring tab outlines without a double-thick divider. */
+.mailbox-folder-tabs button + button {
+  margin-left: -1px;
+}
+
+.mailbox-folder-tabs button.active {
+  background: var(--surface);
+  border-color: var(--border);
+  border-bottom-color: var(--surface);
+  color: var(--text);
+}
+
+.message-row.unread td {
+  font-weight: 650;
+}
+
+.message-row.unread .sender-cell small {
+  color: var(--text);
+}
+
+.reply-form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.reply-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.reply-form textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.reply-attachments {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.reply-attachment-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.reply-attachment-button {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.reply-attachment-picker .muted {
+  font-size: 0.82rem;
+}
+
+.reply-attachment-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reply-attachment-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--input);
+}
+
+.reply-attachment-list li > span {
+  min-width: 0;
+  display: grid;
+  gap: 0.12rem;
+}
+
+.reply-attachment-list strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reply-attachment-list small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.reply-attachment-remove {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.65rem;
+}
+
+@media (max-width: 720px) {
+  .mailbox-folder-tabs {
+    overflow-x: auto;
+  }
+}

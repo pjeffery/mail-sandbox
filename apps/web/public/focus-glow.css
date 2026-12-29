@@ -1,0 +1,129 @@
+/* HLP-278: ShortLink-style tight, accessible focus treatment for Mail Sandbox.
+   Theme colours come exclusively from theme.css; semantic warning/orange is unchanged. */
+:root {
+  --focus-halo: color-mix(in srgb, var(--focus) 20%, transparent);
+  --focus-glow:
+    0 0 0 3px var(--focus-halo),
+    0 3px 12px color-mix(in srgb, var(--focus) 15%, transparent);
+}
+
+/* All visible interactive controls: compact border-hugging focus, not a
+   detached 3px ring. A mouse-clicked text/select field also stays highlighted. */
+:root[data-theme]
+  :is(
+    a,
+    button,
+    select,
+    textarea,
+    summary,
+    [role="tab"],
+    [role="button"],
+    [tabindex]
+  ):focus-visible,
+:root[data-theme]
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+:root[data-theme] :is(select, textarea):focus,
+:root[data-theme] input:not([type="checkbox"]):not([type="radio"]):focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+
+/* Mailbox custom select caps own the outer chrome, preventing a second ring. */
+:root[data-theme]
+  .compose-recipient-select:focus-within
+  .compose-recipient-control,
+:root[data-theme] .api-profile-select:focus-within .api-profile-control {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+
+/* Admin searches have a bordered wrapper; focus it instead of its inner input. */
+:root[data-theme] .search-field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+:root[data-theme]
+  .search-field
+  input:not([type="checkbox"]):not([type="radio"]):focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Platform Admin's own select rules used an isolated 3px shadow; use one
+   theme-consistent outline and glow for these and compact filters. */
+:root[data-theme] .admin-shell select:is(:focus, :focus-visible) {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+
+/* Native select lives inside an overflow-clipped release version cap. Place
+   focus around the cap, avoiding the orange line seen in ShortLink earlier. */
+:root[data-theme] .release-select-wrap select:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+:root[data-theme] .release-select-wrap:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+
+/* The tenant enable switch visually hides the native checkbox. */
+:root[data-theme] .tenant-switch input:focus-visible + .tenant-switch-track {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+
+/* Some admin controls have higher-specificity, older focus outlines. */
+:root[data-theme]
+  :is(
+    .admin-tab,
+    .logs-view-tab,
+    .primary-action,
+    .secondary-action,
+    .retention-switch
+  ):focus-visible,
+:root[data-theme]
+  :is(
+    .row-menu > summary,
+    .tenant-row-more summary,
+    .tenant-row-action-menu button
+  ):focus-visible,
+:root[data-theme] .account-menu > summary:focus-visible,
+:root[data-theme] #platform-simulator-form input.simulator-switch:focus-visible,
+:root[data-theme] #email-policy-form input.settings-switch:focus-visible,
+:root[data-theme] .domain-risk-ack input.settings-switch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: var(--focus-glow);
+}
+
+@media (forced-colors: active) {
+  :root[data-theme]
+    :is(
+      a,
+      button,
+      select,
+      textarea,
+      summary,
+      [role="tab"],
+      [role="button"],
+      [tabindex]
+    ):focus-visible,
+  :root[data-theme]
+    input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  :root[data-theme] :is(select, textarea):focus,
+  :root[data-theme] input:not([type="checkbox"]):not([type="radio"]):focus,
+  :root[data-theme] .release-select-wrap:focus-within,
+  :root[data-theme] .tenant-switch input:focus-visible + .tenant-switch-track {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}

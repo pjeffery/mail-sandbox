@@ -1,0 +1,66 @@
+{
+  "name": "mail-sandbox",
+  "private": true,
+  "type": "module",
+  "version": "0.2.105",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @sandbox/web && CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=500 concurrently -k -n api,smtp,web \"tsx watch apps/api/src/main.ts\" \"tsx watch apps/smtp/src/main.ts\" \"npm run build:watch -w @sandbox/web\"",
+    "build": "npm run check:imports && tsc && npm run build -w @sandbox/web && npm run test:pwa",
+    "start:api": "node dist/apps/api/src/main.js",
+    "start:smtp": "node dist/apps/smtp/src/main.js",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "cleanup": "tsx scripts/cleanup.ts",
+    "account:create": "tsx scripts/account.ts",
+    "account:role": "tsx scripts/account-role.ts",
+    "api-key:create": "tsx scripts/api-key.ts",
+    "acceptance": "tsx scripts/acceptance.ts",
+    "test": "tsx scripts/test.ts",
+    "format": "prettier --write . && npm run format:imports",
+    "test:browser": "tsx scripts/browser-acceptance.ts",
+    "test:platform-theme": "tsx scripts/platform-theme-acceptance.ts",
+    "test:admin-ui": "node --test scripts/platform-admin-ui-contract.test.mjs",
+    "consumer-read-key:create": "tsx scripts/consumer-read-key.ts",
+    "format:imports": "tsx scripts/format-imports.ts --write",
+    "check:imports": "tsx scripts/format-imports.ts --check",
+    "test:pwa": "node --test scripts/pwa-contract.test.mjs",
+    "test:focus-glow": "npm run build -w @sandbox/web && node scripts/focus-glow-acceptance.mjs",
+    "test:account-drawers": "npm run build -w @sandbox/web && node scripts/account-drawer-acceptance.mjs",
+    "test:mailbox-account-menu": "node scripts/mailbox-account-menu-acceptance.mjs",
+    "test:session-namespaces": "tsx scripts/session-namespace-acceptance.ts",
+    "test:session-identity": "npm run build -w @sandbox/web && tsx scripts/session-identity-acceptance.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@fastify/cookie": "^11.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@fastify/static": "^10.1.3",
+    "dotenv": "^17.0.0",
+    "fastify": "^5.12.5",
+    "mailparser": "^3.9.34",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.16.0",
+    "sanitize-html": "^2.17.0",
+    "smtp-server": "^3.19.17",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/sanitize-html": "^2.16.0",
+    "@types/smtp-server": "^3.5.0",
+    "concurrently": "^9.0.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

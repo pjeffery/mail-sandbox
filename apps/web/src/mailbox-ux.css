@@ -1,0 +1,472 @@
+/* Mailbox-specific hierarchy and density refinements. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.safety {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  letter-spacing: 0.02em;
+}
+
+.header-signout {
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+
+.mailbox-panel {
+  height: calc(100dvh - 150px);
+  min-height: 560px;
+  padding: 20px 26px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mailbox-heading-row,
+.mailbox-folder-tabs,
+.mailbox-meta-row,
+.mailbox-filters,
+.mailbox-pagination,
+.mailbox-delete-confirm,
+.mailbox-destructive-actions {
+  flex: 0 0 auto;
+}
+
+.mailbox-heading-row,
+.mailbox-meta-row,
+.mailbox-primary-actions {
+  display: flex;
+  align-items: center;
+}
+
+.mailbox-heading-row {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mailbox-heading-row h1 {
+  margin: 4px 0 0;
+}
+
+.mailbox-primary-actions {
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+#compose-action-slot {
+  display: contents;
+}
+
+.mailbox-folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mailbox-folder-tabs button {
+  position: relative;
+  z-index: 0;
+  margin: 0 0 -1px;
+  padding: 8px 14px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+  background: var(--soft);
+  color: var(--secondary);
+  box-shadow: none;
+}
+
+.mailbox-folder-tabs button:hover {
+  filter: none;
+  background: var(--hover);
+}
+
+.mailbox-folder-tabs button[aria-selected="true"] {
+  z-index: 1;
+  background: var(--surface);
+  color: var(--accent-strong);
+  border-top-color: var(--accent);
+  border-bottom-color: var(--surface);
+  font-weight: 750;
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.mailbox-refresh {
+  padding: 8px 11px;
+}
+
+.mailbox-menu {
+  position: relative;
+}
+
+.mailbox-menu summary {
+  list-style: none;
+  cursor: pointer;
+  min-width: 39px;
+  text-align: center;
+  font-weight: 750;
+  color: var(--accent-strong);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  line-height: 1.35;
+}
+
+.mailbox-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mailbox-menu summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.mailbox-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 180px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.mailbox-menu-panel button {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.mailbox-meta-row {
+  min-height: 32px;
+  margin: 4px 0 10px;
+  gap: 12px;
+}
+
+.mailbox-meta-row > .muted {
+  margin: 0;
+}
+
+.filters.mailbox-filters {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 0;
+  align-items: center;
+}
+
+.filters.mailbox-filters.has-active-filters {
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+}
+
+.mailbox-filters input {
+  margin: 0;
+  padding: 9px 10px;
+}
+
+.filter-clear {
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+.mailbox-panel .table-wrap {
+  margin-top: 10px;
+}
+
+.mailbox-table-wrap {
+  flex: 1 1 auto;
+  min-height: 220px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.mailbox-table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.mailbox-panel th,
+.mailbox-panel td {
+  padding: 11px 12px;
+}
+
+.message-row {
+  cursor: pointer;
+}
+
+.message-row:focus-within {
+  background: var(--hover);
+}
+
+.sender-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sender-cell strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sender-cell small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mailbox-panel .pagination {
+  margin-top: 12px;
+}
+
+.mailbox-pagination {
+  min-height: 48px;
+  padding: 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mailbox-pagination-summary {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.mailbox-page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.mailbox-page-size select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 30px;
+  min-width: 86px;
+  padding: 0 42px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%),
+    linear-gradient(to left, var(--soft) 0, var(--soft) 36px, transparent 36px);
+  background-position:
+    calc(100% - 19px) 50%,
+    calc(100% - 14px) 50%,
+    100% 0;
+  background-size: 5px 5px, 5px 5px, 100% 100%;
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mailbox-page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mailbox-page-button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.mailbox-page-button[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.mailbox-page-gap {
+  min-width: 22px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.mailbox-delete-confirm {
+  margin: 16px 0 0;
+}
+
+.mailbox-destructive-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.mailbox-destructive-actions .muted {
+  margin: 0;
+}
+
+.mailbox-destructive-actions .danger {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .mailbox-panel {
+    height: auto;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .mailbox-table-wrap {
+    max-height: 56dvh;
+  }
+
+  .mailbox-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mailbox-pagination-summary {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mailbox-page-buttons {
+    align-self: flex-end;
+  }
+
+  .mailbox-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mailbox-primary-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .mailbox-meta-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .mailbox-destructive-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filters.mailbox-filters,
+  .filters.mailbox-filters.has-active-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-clear {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Thread controls stay in the toolbar rather than wrapping within a table row. */
+.mailbox-group-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 32px;
+  margin: 5px 0 8px;
+  white-space: nowrap;
+}
+.mailbox-group-label { font-size: 13px; font-weight: 600; }
+.mailbox-group-count { font-size: 12px; }
+.mailbox-group-switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex: 0 0 38px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--border);
+  cursor: pointer;
+}
+.mailbox-group-switch.is-on { background: var(--accent); }
+.mailbox-group-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 150ms ease;
+}
+.mailbox-group-switch.is-on .mailbox-group-switch-thumb { transform: translateX(16px); }
+.mailbox-group-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.conversation-row { background: var(--hover); }
+.conversation-row td { vertical-align: middle; }
+.conversation-participant { display: block; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-expand { display: flex; align-items: center; width: 100%; gap: 8px; min-width: 0; text-align: left; }
+.conversation-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-count, .conversation-unread {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: var(--border);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.conversation-child td:nth-child(3) { padding-left: 30px; }
+@media (prefers-reduced-motion: reduce) {
+  .mailbox-group-switch-thumb { transition: none; }
+}
+
+.thread-subject-cell { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.thread-subject-cell .message-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.thread-disclosure { width: 22px; height: 24px; flex: none; padding: 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 17px; }
+.thread-disclosure:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.thread-branch { color: var(--accent); width: 18px; flex: none; text-align: center; }
+.mailbox-panel .conversation-child td:nth-child(3) { padding-left: 25px; }
+
+/* The Inbox table and folder tabs scroll inside their own area on narrow screens. */
+@media (max-width: 700px) {
+  .mailbox-panel, .mailbox-heading-row, .mailbox-table-wrap { min-width: 0; max-width: 100%; }
+  .mailbox-table-wrap { width: 100%; overflow-x: auto; }
+  .mailbox-folder-tabs { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .mailbox-folder-tabs button { flex: 0 0 auto; white-space: nowrap; }
+  .filters.mailbox-filters,
+  .filters.mailbox-filters.has-active-filters {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mailbox-filters input { min-width: 0; }
+  .mailbox-group-controls { flex-wrap: wrap; white-space: normal; }
+}

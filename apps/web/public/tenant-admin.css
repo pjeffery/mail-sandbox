@@ -1,0 +1,28 @@
+.tenant-admin-shell { display: grid; gap: 18px; }
+.tenant-admin-shell #dashboard { display: grid; gap: 18px; }
+.tenant-admin-intro { display: flex; gap: 24px; justify-content: space-between; align-items: end; }
+.tenant-admin-intro h1 { margin: 4px 0 8px; font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.tenant-selector { min-width: min(320px, 100%); display: grid; gap: 6px; font-weight: 700; }
+.tenant-admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.tenant-admin-stat { display: grid; gap: 6px; }
+.tenant-admin-stat strong { font-size: 1.5rem; }
+.tenant-admin-stat small { color: var(--admin-muted); }
+.tenant-admin-list { display: grid; gap: 8px; margin-top: 14px; }
+.tenant-admin-row { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--admin-border); }
+.tenant-admin-row:first-child { border-top: 0; }
+.tenant-admin-row > div:first-child { display: grid; gap: 3px; min-width: 0; }
+.tenant-admin-row small { color: var(--admin-muted); overflow-wrap: anywhere; }
+.tenant-admin-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tenant-admin-form { margin-top: 14px; padding: 14px; border: 1px solid var(--admin-border); border-radius: 12px; background: var(--admin-surface-soft); display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.tenant-admin-form label { display: grid; gap: 6px; font-weight: 700; }
+.tenant-admin-form .tenant-admin-actions { grid-column: 1 / -1; }
+.tenant-admin-credential { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--admin-success-soft); border: 1px solid var(--admin-border); display: grid; gap: 8px; }
+.tenant-admin-credential code { padding: 8px; border-radius: 8px; background: var(--admin-surface); overflow-wrap: anywhere; user-select: all; }
+.tenant-admin-details { margin-top: 14px; }
+.tenant-admin-details > summary { cursor: pointer; font-weight: 700; }
+.danger-action { border-color: var(--admin-danger); color: var(--admin-danger); background: var(--admin-surface); }
+@media (max-width: 720px) {
+  .tenant-admin-intro, .tenant-admin-row { align-items: stretch; flex-direction: column; }
+  .tenant-selector { min-width: 0; }
+  .tenant-admin-actions > button { flex: 1 1 auto; }
+}

@@ -1,0 +1,1465 @@
+/* Theme palettes are shared from /theme.css so mailbox and Platform Admin use one contract. */
+/* Base page typography and navigation. */
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--page);
+  font-synthesis: none;
+  line-height: 1.5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  min-height: 76px;
+  gap: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-size: 21px;
+  font-weight: 750;
+  color: var(--accent-strong);
+  text-decoration: none;
+  display: flex;
+  gap: 12px;
+}
+.safety,
+.badge {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.safety {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+main {
+  max-width: 1250px;
+  padding: 36px 24px 64px;
+  margin: auto;
+  min-height: calc(100vh - 140px);
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  margin: 8px 0 18px;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 17px;
+  margin: 12px 0;
+}
+p {
+  margin: 12px 0;
+}
+.hero {
+  padding: 42px 20px;
+  max-width: 1030px;
+  margin: auto;
+}
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  max-width: 700px;
+  margin: 20px 0 24px;
+}
+.hero > p {
+  font-size: 18px;
+  color: var(--secondary);
+  max-width: 610px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  font-weight: 750;
+  color: var(--accent-strong);
+}
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.spacer {
+  flex: 1;
+}
+.hero > .toolbar {
+  margin: 30px 0 60px;
+}
+/* Shared controls: disabled, focus, secondary and destructive-action states. */
+button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 6px;
+  padding: 9px 15px;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.subtle {
+  background: var(--surface);
+  color: var(--accent-strong);
+  border-color: var(--border);
+}
+.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+a {
+  color: var(--accent);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  border-top: 1px solid var(--border);
+  padding-top: 30px;
+}
+.steps b {
+  font: 13px monospace;
+  color: var(--accent-strong);
+}
+.steps p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.server-settings {
+  padding-top: 20px !important;
+  font-size: 13px !important;
+}
+/* Reusable screen containers, notices and account forms. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px;
+  box-shadow: 0 3px 15px var(--shadow);
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.notice {
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  border-radius: 6px;
+  padding: 14px;
+  margin: 15px 0;
+  color: var(--notice);
+}
+.error {
+  padding: 14px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+.credentials {
+  max-width: 800px;
+  margin: auto;
+}
+.credentials > button {
+  margin-right: 12px;
+}
+.login {
+  max-width: 450px;
+  margin: 35px auto;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--secondary);
+}
+input {
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--input);
+  padding: 10px;
+  margin: 5px 0 16px;
+}
+.password-field {
+  position: relative;
+  margin-top: 5px;
+}
+.password-field input {
+  margin-top: 0;
+  padding-right: 52px;
+}
+.password-reveal {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 34px;
+  min-width: 34px;
+  min-height: 32px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 15px;
+}
+/* Compact icon; keep the button large enough for easy pointer/touch use. */
+.password-reveal svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  flex: none;
+}
+.password-reveal:hover {
+  background: color-mix(in srgb, var(--input) 65%, white);
+}
+.password-reveal:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+/* Mailbox filters and scrollable message table. */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  font-weight: 650;
+  background: var(--soft);
+}
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 12px;
+}
+td {
+  max-width: 290px;
+  overflow-wrap: anywhere;
+}
+tbody tr:hover {
+  background: var(--hover);
+}
+.message-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--accent);
+}
+.count {
+  display: inline-block;
+  font-size: 13px;
+  border-radius: 20px;
+  background: var(--soft);
+  padding: 5px 10px;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.pagination {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+.empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* Inspector metadata, raw/text viewers, tabs and attachment list. */
+dl {
+  margin: 20px 0;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+dd {
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.credentials dd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code);
+  padding: 18px;
+  border-radius: 5px;
+  max-height: 650px;
+  overflow: auto;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.inspector h1 {
+  margin-top: 26px;
+}
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  margin-top: 24px;
+  gap: 7px;
+}
+.tabs button {
+  white-space: nowrap;
+  background: none;
+  color: var(--muted);
+  border: 0;
+  border-radius: 0;
+  padding: 13px 16px;
+}
+.tabs button[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+}
+.message-view {
+  padding-top: 16px;
+}
+.message-view iframe {
+  width: 100%;
+  min-height: 530px;
+  border: 1px solid var(--border);
+  background: white;
+  color-scheme: light;
+  border-radius: 4px;
+}
+.headers pre {
+  margin: 0;
+  background: none;
+  padding: 0;
+}
+.attachments {
+  padding: 0;
+  list-style: none;
+}
+.attachments li {
+  display: grid;
+  gap: 12px;
+  padding: 18px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.attachment-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.attachments small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.attachment-preview {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input);
+}
+.attachment-preview img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 560px);
+  max-height: 420px;
+  object-fit: contain;
+  background: white;
+}
+footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+/* Mobile layout keeps controls reachable without forcing page-wide scrolling. */
+@media (max-width: 700px) {
+  header {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .safety {
+    font-size: 9px;
+  }
+  main {
+    padding: 20px 12px;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .hero {
+    padding: 24px 8px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .credentials dd {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  dl > div {
+    grid-template-columns: 90px 1fr;
+  }
+  .tabs button {
+    padding: 12px 9px;
+  }
+  .hero > .toolbar {
+    margin-bottom: 35px;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+/* Studio — adapted from ShortLink's warm editorial interface. */
+html[data-theme="studio"] {
+  font-family:
+    "Avenir Next", Avenir, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+html[data-theme="studio"] body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 2%, #fff3df 0, transparent 28rem),
+    radial-gradient(circle at 92% 6%, #eee8ff 0, transparent 32rem), var(--page);
+}
+
+html[data-theme="studio"] header {
+  width: calc(100% - 40px);
+  max-width: 1240px;
+  min-height: 78px;
+  margin: 18px auto 0;
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 14px 42px #4a365114;
+  backdrop-filter: blur(14px);
+}
+
+html[data-theme="studio"] .brand {
+  color: #33284f;
+  font-size: 24px;
+}
+
+html[data-theme="studio"] main {
+  max-width: 1240px;
+  padding: 52px 30px 72px;
+}
+
+html[data-theme="studio"] .hero h1 {
+  color: #2b2440;
+  font-weight: 620;
+  letter-spacing: -0.055em;
+}
+
+html[data-theme="studio"] .eyebrow {
+  color: #8a5e38;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+html[data-theme="studio"] .panel {
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: 0 22px 54px #49375f16;
+}
+
+html[data-theme="studio"] button,
+html[data-theme="studio"] .button {
+  border-radius: 999px;
+  box-shadow: 0 2px 0 #3f31500a;
+}
+
+html[data-theme="studio"] button:hover,
+html[data-theme="studio"] .button:hover {
+  filter: none;
+}
+
+html[data-theme="studio"] input,
+html[data-theme="studio"] select {
+  border-radius: 12px;
+}
+
+html[data-theme="studio"] .count {
+  color: #4b3b79;
+  background: #eee6fb;
+}
+
+html[data-theme="studio"] .mailbox-folder-tabs button {
+  border-radius: 10px 10px 0 0;
+}
+
+html[data-theme="studio"] .mailbox-menu summary {
+  border-radius: 999px;
+}
+
+@media (max-width: 700px) {
+  html[data-theme="studio"] header {
+    width: calc(100% - 24px);
+    min-height: 84px;
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  html[data-theme="studio"] main {
+    padding: 36px 18px 60px;
+  }
+
+  html[data-theme="studio"] .panel {
+    border-radius: 20px;
+  }
+}
+
+/* Control — ShortLink's dense dark operations interface adapted to Mail Sandbox. */
+html[data-theme="control"] {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+html[data-theme="control"] body {
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--page);
+}
+
+html[data-theme="control"] #root {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-rows: minmax(100vh, auto) auto;
+  align-items: start;
+}
+
+html[data-theme="control"] header {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  align-self: start;
+  width: 244px;
+  height: 100vh;
+  min-height: 620px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 26px 18px 22px;
+  border: 0;
+  border-right: 1px solid #26353d;
+  background: #0f181d;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 34px;
+}
+
+html[data-theme="control"] .brand {
+  color: #eef8f8;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+html[data-theme="control"] .header-actions {
+  width: 100%;
+  display: grid;
+  align-items: stretch;
+  gap: 8px;
+}
+
+html[data-theme="control"] .header-actions > * {
+  min-width: 0;
+}
+
+html[data-theme="control"] .header-actions small {
+  display: block;
+  margin-top: 4px;
+  padding: 14px 4px 0;
+  border-top: 1px solid #26353d;
+  color: #82959e;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="control"] .header-actions small strong {
+  color: #e4efef;
+}
+
+html[data-theme="control"] .safety {
+  width: 100%;
+  padding: 9px 10px;
+  border-color: #285d4f;
+  border-radius: 7px;
+  background: #102b24;
+  color: #80dfc4;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme="control"] .header-actions button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-color: #33464f;
+  border-radius: 7px;
+  background: #152127;
+  color: #c9d8dd;
+  text-align: left;
+}
+
+html[data-theme="control"] .header-actions button:hover {
+  background: #1b2b32;
+  border-color: #4b626c;
+}
+
+html[data-theme="control"] main {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: calc(100vh - 64px);
+  margin: 0;
+  padding: 34px 38px 58px;
+}
+
+html[data-theme="control"] footer {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto;
+  margin: 0 38px;
+  padding: 18px 0 76px;
+  border-color: #233039;
+  color: #6f828c;
+  text-align: left;
+}
+
+html[data-theme="control"] h1,
+html[data-theme="control"] h2,
+html[data-theme="control"] h3 {
+  color: #edf6f7;
+}
+
+html[data-theme="control"] h1 {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+
+html[data-theme="control"] .eyebrow {
+  color: #6fd9bf;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.12em;
+}
+
+html[data-theme="control"] .panel {
+  border-color: #2a3b43;
+  border-radius: 10px;
+  background: #101a1f;
+  box-shadow: none;
+}
+
+html[data-theme="control"] button,
+html[data-theme="control"] .button {
+  min-height: 36px;
+  padding: 7px 10px;
+  border-color: #33464f;
+  border-radius: 6px;
+  background: #152127;
+  color: #c9d8dd;
+  box-shadow: none;
+}
+
+html[data-theme="control"] button:hover,
+html[data-theme="control"] .button:hover {
+  filter: none;
+  background: #1b2b32;
+  border-color: #4b626c;
+}
+
+html[data-theme="control"] button:not(.subtle):not(.danger):not(.message-link) {
+  border-color: #62cdb4;
+  background: #62cdb4;
+  color: #07130f;
+}
+
+html[data-theme="control"]
+  button:not(.subtle):not(.danger):not(.message-link):hover {
+  background: #7ce0c8;
+  border-color: #7ce0c8;
+}
+
+html[data-theme="control"] .subtle {
+  border-color: #33464f;
+  background: #152127;
+  color: #c9d8dd;
+}
+
+html[data-theme="control"] .danger {
+  border-color: #9b4a46;
+  background: #8f403c;
+  color: #fff;
+}
+
+html[data-theme="control"] label {
+  color: #c0ced3;
+}
+
+html[data-theme="control"] input,
+html[data-theme="control"] select {
+  border-color: #30414a;
+  border-radius: 6px;
+  background: #0b1317;
+  color: #e4eef0;
+}
+
+html[data-theme="control"] input::placeholder {
+  color: #637680;
+}
+
+html[data-theme="control"] .filters {
+  gap: 10px;
+}
+
+html[data-theme="control"] th {
+  padding: 9px 10px;
+  border-bottom-color: #2a3a42;
+  background: #0d1519;
+  color: #778b94;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme="control"] td {
+  padding: 12px 10px;
+  border-bottom-color: #24333a;
+}
+
+html[data-theme="control"] tbody tr:hover {
+  background: #132027;
+}
+
+html[data-theme="control"] .message-link,
+html[data-theme="control"] a {
+  color: #78ddc5;
+}
+
+html[data-theme="control"] .count {
+  border: 1px solid #285d4f;
+  background: #102b24;
+  color: #80dfc4;
+}
+
+html[data-theme="control"] .mailbox-folder-tabs button {
+  border-radius: 6px 6px 0 0;
+}
+
+html[data-theme="control"] .mailbox-menu summary {
+  border-color: #33464f;
+  border-radius: 6px;
+  background: #152127;
+  color: #c9d8dd;
+}
+
+html[data-theme="control"] .mailbox-menu-panel {
+  border-color: #30414a;
+  border-radius: 8px;
+  background: #10191e;
+  box-shadow: 0 12px 30px #0008;
+}
+
+html[data-theme="control"] .notice {
+  border-color: #285d4f;
+  background: #132c24;
+  color: #8de2c9;
+}
+
+html[data-theme="control"] .error {
+  border-color: #6d3937;
+  background: #301b1c;
+  color: #ffb5af;
+}
+
+html[data-theme="control"] pre {
+  background: #081014;
+}
+
+html[data-theme="control"] .ui-picker {
+  border-color: #30414a;
+  background: #10191ef2;
+  box-shadow: 0 10px 30px #0008;
+}
+
+html[data-theme="control"] .ui-picker-label {
+  color: #82959e;
+}
+
+html[data-theme="control"] .ui-picker button {
+  border-color: #33464f;
+  background: #162229;
+  color: #aebfc5;
+}
+
+html[data-theme="control"] .ui-picker button.selected,
+html[data-theme="control"] .ui-picker button[aria-pressed="true"] {
+  border-color: #6fd9bf;
+  background: #6fd9bf;
+  color: #07130f;
+}
+
+@media (max-width: 920px) {
+  html[data-theme="control"] #root {
+    display: block;
+  }
+
+  html[data-theme="control"] header {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 76px;
+    overflow: visible;
+    padding: 14px 18px;
+    border-right: 0;
+    border-bottom: 1px solid #26353d;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  html[data-theme="control"] .header-actions {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  html[data-theme="control"] .header-actions small {
+    margin: 0;
+    padding: 0 8px;
+    border-top: 0;
+  }
+
+  html[data-theme="control"] .safety,
+  html[data-theme="control"] .header-actions button {
+    width: auto;
+  }
+
+  html[data-theme="control"] main {
+    min-height: calc(100vh - 76px);
+    padding: 30px 22px 50px;
+  }
+
+  html[data-theme="control"] footer {
+    margin: 0 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-theme="control"] header {
+    flex-wrap: wrap;
+  }
+
+  html[data-theme="control"] .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  html[data-theme="control"] .header-actions small {
+    order: 3;
+    width: 100%;
+    padding: 6px 0 0;
+  }
+
+  html[data-theme="control"] main {
+    padding: 22px 14px 44px;
+  }
+}
+
+/* Shared signed-in account control, matching Platform Admin across every theme. */
+.account-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.account-menu > summary {
+  min-width: 62px;
+  min-height: 40px;
+  padding: 5px 8px 5px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.account-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-menu > summary:hover {
+  background: var(--hover);
+}
+
+.account-menu > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.viewer-avatar {
+  width: 27px;
+  height: 27px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.account-chevron {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.account-menu-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 80;
+  min-width: 230px;
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.account-identity {
+  display: grid;
+  gap: 4px;
+  padding: 8px 9px 10px;
+  border: 0 !important;
+  color: var(--muted);
+  font-size: 11px;
+  box-shadow: none !important;
+  overflow-wrap: anywhere;
+  text-decoration: none !important;
+  -webkit-text-decoration: none !important;
+}
+
+.account-identity small {
+  color: var(--secondary);
+  font-size: 10px;
+}
+
+.account-email-row {
+  min-width: 0;
+  margin-top: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+.account-email-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-email-text::before {
+  content: attr(data-email);
+}
+
+.account-identity a,
+.account-identity a[x-apple-data-detectors] {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  cursor: default !important;
+  pointer-events: none !important;
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  -webkit-text-decoration: none !important;
+}
+
+.account-email-copy {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.72;
+  box-shadow: none;
+}
+
+.account-email-copy:hover {
+  border-color: var(--border);
+  background: var(--soft);
+  color: var(--text);
+  opacity: 1;
+}
+
+.account-email-copy svg {
+  font-size: 9px;
+}
+
+.account-menu-actions a,
+.account-menu-actions .menu-action,
+.account-menu-popover > .account-signout {
+  width: 100%;
+  min-height: 34px;
+  display: block;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.account-menu-actions a:hover,
+.account-menu-actions .menu-action:hover,
+.account-menu-popover > .account-signout:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+
+html[data-theme="studio"] .account-menu > summary {
+  border-radius: 999px;
+}
+
+html[data-theme="studio"] .account-menu-popover {
+  border-radius: 16px;
+}
+
+html[data-theme="control"] .mailbox-account-menu {
+  width: 100%;
+}
+
+html[data-theme="control"] .mailbox-account-menu > summary {
+  width: 100%;
+  min-height: 42px;
+  justify-content: flex-start;
+  border-color: #33464f;
+  border-radius: 7px;
+  background: #152127;
+}
+
+html[data-theme="control"] .mailbox-account-menu .viewer-avatar {
+  background: #62cdb4;
+  color: #07130f;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-menu-popover {
+  right: auto;
+  left: 0;
+  border-color: #30414a;
+  border-radius: 8px;
+  background: #10191e;
+  box-shadow: 0 12px 30px #0008;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-identity {
+  color: #82959e;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-identity small {
+  color: #aebfc5;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-email-copy {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: #82959e;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-email-copy:hover {
+  border-color: #30414a;
+  background: #17242b;
+  color: #c9d8dd;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-menu-actions a,
+html[data-theme="control"]
+  .mailbox-account-menu
+  .account-menu-actions
+  .menu-action,
+html[data-theme="control"]
+  .mailbox-account-menu
+  .account-menu-popover
+  > .account-signout {
+  width: 100%;
+  min-height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #c9d8dd;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-menu-actions a:hover,
+html[data-theme="control"]
+  .mailbox-account-menu
+  .account-menu-actions
+  .menu-action:hover,
+html[data-theme="control"]
+  .mailbox-account-menu
+  .account-menu-popover
+  > .account-signout:hover {
+  background: #17242b;
+}
+
+@media (max-width: 920px) {
+  html[data-theme="control"] .mailbox-account-menu {
+    width: auto;
+  }
+
+  html[data-theme="control"] .mailbox-account-menu > summary {
+    width: auto;
+    justify-content: center;
+  }
+
+  html[data-theme="control"] .mailbox-account-menu .account-menu-popover {
+    right: 0;
+    left: auto;
+  }
+}
+
+.account-menu-actions {
+  display: grid;
+  gap: 2px;
+}
+
+.account-menu-popover .account-signout {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 6px 6px;
+}
+
+html[data-theme="control"] .mailbox-account-menu .account-signout {
+  border-top-color: #30414a;
+}
+
+/* New mail: quiet in-page status; no browser notification permission. */
+.avatar-notification-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.avatar-new-mail-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.new-mail-toast {
+  position: fixed;
+  top: 92px;
+  right: max(16px, 5vw);
+  z-index: 95;
+  width: min(385px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--text);
+  animation: new-mail-toast-enter 180ms ease-out both;
+}
+
+.new-mail-toast-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent-strong);
+  font-size: 16px;
+}
+
+.new-mail-toast-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.new-mail-toast-copy strong {
+  font-size: 13px;
+}
+
+.new-mail-toast-copy > span {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.new-mail-toast-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.new-mail-toast-actions button {
+  min-height: 29px;
+  min-width: 29px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--accent-strong);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.new-mail-toast-actions button:hover {
+  background: var(--soft);
+}
+
+.new-mail-toast-actions button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.new-mail-toast-dismiss {
+  font-size: 18px !important;
+  line-height: 1;
+}
+
+@keyframes new-mail-toast-enter {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .new-mail-toast { top: 132px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-mail-toast { animation: none; }
+}
+
+/* Same divided, precisely centred dropdown affordance as Platform Admin. */
+.mailbox-account-menu > summary {
+  min-height:36px;
+  height:36px;
+  padding:0 0 0 6px;
+  justify-content:flex-start;
+  gap:8px;
+  border-radius:8px;
+  overflow:visible;
+}
+.mailbox-account-menu > summary .account-chevron {
+  position:relative;
+  flex:0 0 36px;
+  align-self:stretch;
+  width:36px;
+  height:100%;
+  margin-left:auto;
+  padding:0;
+  border-left:1px solid var(--border);
+  background:var(--hover);
+  color:var(--accent);
+  font-size:0;
+  line-height:0;
+}
+.mailbox-account-menu > summary .account-chevron::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:6px;
+  height:6px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:translate(-50%,-65%) rotate(45deg);
+}
+html[data-theme="studio"] .mailbox-account-menu > summary {border-radius:12px;}
+html[data-theme="control"] .mailbox-account-menu > summary {border-radius:6px;}
+
+/* Match the platform selector's pill outline and split-arrow cap. */
+.mailbox-account-menu > summary,
+html[data-theme="studio"] .mailbox-account-menu > summary,
+html[data-theme="control"] .mailbox-account-menu > summary { border-radius:999px; }
+.mailbox-account-menu > summary .account-chevron { border-radius:0 999px 999px 0; }
+
+/* iOS standalone PWA: mobile chrome, account menu and credential fields must not
+   enlarge the document or change the native password mask during theme switches. */
+@media (max-width: 700px) {
+  #root, main, main > .panel { min-width: 0; max-width: 100%; }
+  header { min-width: 0; }
+  .brand { min-width: 0; max-width: 100%; white-space: normal; }
+  .brand span { overflow-wrap: anywhere; }
+  .header-actions { min-width: 0; gap: 10px; }
+  /* The Account button can wrap to the left of the header on phones.
+     Anchor its popup to the full header action row instead of the button. */
+  .header-actions { position: relative; }
+  .mailbox-account-menu { position: static; }
+  .mailbox-account-menu .account-menu-popover,
+  html[data-theme="control"] .mailbox-account-menu .account-menu-popover {
+    left: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .login { width: 100%; margin: 20px auto; }
+  .login input { min-width: 0; font-size: 16px; }
+  .login .password-field input {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+}
