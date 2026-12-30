@@ -15,3 +15,7 @@ Run npm run build to compile the application. Integration tests require a separa
 ## Engineering approach
 
 AI-assisted development combines explicit requirements, human review, automated regression tests and production verification. This portfolio snapshot excludes internal deployment workflows and operational documentation.
+
+## Licence
+
+All rights reserved. See [LICENSE](LICENSE) for details.
